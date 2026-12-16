@@ -1,0 +1,50 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; flex-shrink: 0">
+  <defs><radialGradient id="_15FF-0__ij59ew0" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#86DCC8" stop-opacity="0.32"/><stop offset="0.55" stop-color="#86DCC8" stop-opacity="0.112"/><stop offset="1" stop-color="#86DCC8" stop-opacity="0"/></radialGradient></defs>
+  <defs><radialGradient id="_15FF-0__ij59ew1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8B80FF" stop-opacity="0.3"/><stop offset="0.55" stop-color="#8B80FF" stop-opacity="0.105"/><stop offset="1" stop-color="#8B80FF" stop-opacity="0"/></radialGradient></defs>
+  <defs><linearGradient id="_15FF-0__ij59ew2" x1="18%" y1="4%" x2="82%" y2="96%"><stop offset="0" stop-color="#C5F2E6"/><stop offset="0.5" stop-color="#86DCC8"/><stop offset="1" stop-color="#23826F"/></linearGradient></defs>
+  <defs><clipPath id="_15FF-0__ij59ew3"><path d="M73 156a47 47 0 1 0 94 0a47 47 0 1 0 -94 0Z"/></clipPath></defs>
+  <defs><clipPath id="_15FF-0__ij59ew4"><rect x="-999" y="-999" width="1119" height="2999"/></clipPath><clipPath id="_15FF-0__ij59ew5"><rect x="120" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <circle cx="120" cy="136" r="112" fill="url(#_15FF-0__ij59ew0)" />
+  <circle cx="120" cy="120" r="84" fill="url(#_15FF-0__ij59ew1)" />
+  <path d="M80 34H106L134 116H108Z" fill="#5B4FE0" />
+  <path d="M134 34H160L132 116H106Z" fill="#4B40CC" />
+  <path d="M80 34H106L104 30H82Z" fill="#8B80FF" />
+  <path d="M134 34H160L158 30H136Z" fill="#8B80FF" />
+  <rect x="96" y="104" width="48" height="16" rx="6" fill="#F6E7AE" />
+  <rect x="96" y="104" width="24" height="16" rx="6" fill="#FFF5CA" />
+  <g transform="rotate(-11 120 156)">
+    <circle cx="124" cy="152" r="54" fill="#4B40CC" />
+  </g>
+  <circle cx="120" cy="156" r="52" fill="#23826F" />
+  <circle cx="120" cy="156" r="47" fill="url(#_15FF-0__ij59ew2)" />
+  <g clip-path="url(#_15FF-0__ij59ew3)">
+    <path d="M120 156L120.0 107.0L138.8 110.7Z" fill="#FFFFFF" style="opacity: 0.078" />
+    <path d="M120 156L138.8 110.7L154.6 121.4Z" fill="#FFFFFF" style="opacity: 0.027" />
+    <path d="M120 156L154.6 121.4L165.3 137.2Z" fill="#000000" style="opacity: 0.031" />
+    <path d="M120 156L165.3 137.2L169.0 156.0Z" fill="#000000" style="opacity: 0.089" />
+    <path d="M120 156L169.0 156.0L165.3 174.8Z" fill="#000000" style="opacity: 0.133" />
+    <path d="M120 156L165.3 174.8L154.6 190.6Z" fill="#000000" style="opacity: 0.157" />
+    <path d="M120 156L154.6 190.6L138.8 201.3Z" fill="#000000" style="opacity: 0.157" />
+    <path d="M120 156L138.8 201.3L120.0 205.0Z" fill="#000000" style="opacity: 0.133" />
+    <path d="M120 156L120.0 205.0L101.2 201.3Z" fill="#000000" style="opacity: 0.089" />
+    <path d="M120 156L101.2 201.3L85.4 190.6Z" fill="#000000" style="opacity: 0.031" />
+    <path d="M120 156L85.4 190.6L74.7 174.8Z" fill="#FFFFFF" style="opacity: 0.027" />
+    <path d="M120 156L74.7 174.8L71.0 156.0Z" fill="#FFFFFF" style="opacity: 0.078" />
+    <path d="M120 156L71.0 156.0L74.7 137.2Z" fill="#FFFFFF" style="opacity: 0.116" />
+    <path d="M120 156L74.7 137.2L85.4 121.4Z" fill="#FFFFFF" style="opacity: 0.137" />
+    <path d="M120 156L85.4 121.4L101.2 110.7Z" fill="#FFFFFF" style="opacity: 0.137" />
+    <path d="M120 156L101.2 110.7L120.0 107.0Z" fill="#FFFFFF" style="opacity: 0.116" />
+  </g>
+  <g clip-path="url(#_15FF-0__ij59ew4)">
+    <path d="M120.0 132.0L126.5 147.1L142.8 148.6L130.5 159.4L134.1 175.4L120.0 167.0L105.9 175.4L109.5 159.4L97.2 148.6L113.5 147.1Z" fill="#FFF5CA" stroke="#FFF5CA" stroke-width="3.4" stroke-linejoin="round" />
+  </g>
+  <g clip-path="url(#_15FF-0__ij59ew5)">
+    <path d="M120.0 132.0L126.5 147.1L142.8 148.6L130.5 159.4L134.1 175.4L120.0 167.0L105.9 175.4L109.5 159.4L97.2 148.6L113.5 147.1Z" fill="#F6E7AE" stroke="#F6E7AE" stroke-width="3.4" stroke-linejoin="round" />
+  </g>
+  <path d="M44 84.0 Q41.44 89.44 36.0 92 Q41.44 94.56 44 100.0Z" fill="#FFFFFF" />
+  <path d="M44 84.0 Q46.56 89.44 52.0 92 Q46.56 94.56 44 100.0Z" fill="#D9D4FF" />
+  <path d="M200 110.0 Q198.08 114.08 194.0 116 Q198.08 117.92 200 122.0Z" fill="#FFFFFF" />
+  <path d="M200 110.0 Q201.92 114.08 206.0 116 Q201.92 117.92 200 122.0Z" fill="#D9D4FF" />
+  <path d="M190 58.0 Q188.72 60.72 186.0 62 Q188.72 63.28 190 66.0Z" fill="#FFFFFF" />
+  <path d="M190 58.0 Q191.28 60.72 194.0 62 Q191.28 63.28 190 66.0Z" fill="#D9D4FF" />
+</svg>

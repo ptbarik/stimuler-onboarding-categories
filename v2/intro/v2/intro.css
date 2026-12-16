@@ -1,0 +1,134 @@
+/* ============================================================
+   Stimuler · intro (designer's revised flow, Paper "Intro" board)
+   splash (logo animation) → sign up → two beats → 5 feature slides
+   ============================================================ */
+
+/* iPhone 15 canvas (393 × 852) inside the existing bezel; the phone always fits the window */
+html body{padding:0;height:100dvh;overflow:hidden;background:#EEEDF4;}
+html .phone{width:417px;aspect-ratio:417/876;flex:none;transform-origin:center;}
+@media (max-width:480px){
+  html body{background:#0D0B16;}
+  html .phone{width:100vw;height:100dvh;aspect-ratio:auto;transform:none!important;}
+  html .bezel{padding:0;border:none;border-radius:0;box-shadow:none;}
+  html .app{border-radius:0;}
+}
+
+:root{
+  --ix-ease:cubic-bezier(.65,0,.35,1);      /* ease in + out */
+  --ix-out:cubic-bezier(.2,.7,.2,1);
+  --ix-ink:#0D0B16;
+  --ix-text:#F5F4FA;
+  --ix-lilac:#A8A1FF;
+  --ix-font:'Inter Display',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+
+.ix{position:absolute;inset:0;z-index:35;background:var(--ix-ink);color:var(--ix-text);font-family:var(--ix-font);overflow:hidden;-webkit-font-smoothing:antialiased;transition:opacity 450ms var(--ix-out);}
+.ix.is-done{opacity:0;pointer-events:none;}
+.ix button{font-family:inherit;border:none;background:none;color:inherit;cursor:pointer;}
+
+/* shared night sky: top glow + twinkling stars (splash and sign-up) */
+.ix-sky{position:absolute;inset:0;pointer-events:none;transition:opacity 600ms var(--ix-out);}
+.ix-sky::before{content:"";position:absolute;left:50%;top:0;width:412px;height:852px;transform:translateX(-50%);
+  background:radial-gradient(ellipse 90% 46% at 50% 0%,rgba(108,99,255,.35) 0%,rgba(108,99,255,.10) 55%,rgba(108,99,255,0) 100%),linear-gradient(180deg,#16122A 0%,#0D0B16 100%);}
+.ix-sky i{position:absolute;border-radius:50%;background:#fff;opacity:var(--o);animation:ix-twinkle var(--d) ease-in-out var(--dl) infinite;}
+@keyframes ix-twinkle{0%,100%{opacity:var(--o);transform:scale(1);}50%{opacity:calc(var(--o) * .25);transform:scale(.6);}}
+.ix-sky.is-off{opacity:0;}
+
+.ix-s{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity 500ms var(--ix-out);}
+.ix-s.is-on{opacity:1;pointer-events:auto;}
+
+/* ================= 1 · SPLASH ================= */
+.xs-lock{position:absolute;left:0;top:0;width:393px;height:852px;}
+.xs-mark{position:absolute;width:64px;height:64px;left:164.5px;top:362px;color:#fff;}
+.xs-mark svg{width:100%;height:100%;display:block;overflow:visible;}
+.xs-word{position:absolute;left:154px;top:377px;width:164.7px;height:34px;overflow:hidden;}
+.xs-word svg{position:absolute;left:0;top:0;width:164.7px;height:34px;color:#fff;}
+.xs-sheen{position:absolute;left:74px;top:350px;width:250px;height:88px;pointer-events:none;overflow:visible;}
+.xs-tag{position:absolute;left:calc(50% + 8px);top:451px;width:267px;transform:translateX(-50%);text-align:center;
+  font-weight:400;font-size:24px;line-height:26.9px;letter-spacing:-.6px;color:#fff;opacity:0;}
+
+/* ================= 2 · SIGN UP ================= */
+.xu-logo{position:absolute;left:50%;top:149px;width:101px;height:100px;margin-left:-50.5px;color:#fff;opacity:0;}
+.xu-logo svg{width:100%;height:100%;display:block;}
+.xu-sheet{position:absolute;left:0;bottom:0;width:393px;height:471px;border-radius:20px 20px 0 0;
+  background:linear-gradient(180deg,#1A1838 0%,#0E0D1F 65.42%,#000 100%);
+  box-shadow:0 -1px 0 rgba(255,255,255,.09),0 -30px 60px -20px rgba(0,0,0,.6);
+  transform:translateY(100%);transition:transform 750ms var(--ix-ease);}
+.ix-signup.is-on .xu-sheet{transform:none;}
+.xu-title{position:absolute;left:23px;top:24px;width:347px;text-align:center;font-weight:700;font-size:28px;line-height:34.9px;letter-spacing:-.6px;color:#fff;}
+.ix .xu-btn{position:absolute;left:24px;width:345px;height:56px;border-radius:20px;background:#1B1A37;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);
+  transition:transform 140ms var(--ix-out),background 200ms;}
+.ix .xu-btn:active{transform:scale(.98);background:#222044;}
+.xu-btn svg{position:absolute;left:73px;top:18px;width:20px;height:20px;}
+.xu-btn span{position:absolute;left:110px;top:19.5px;font-family:'Satoshi',var(--ix-font);font-weight:700;font-size:17px;line-height:17px;letter-spacing:-.1px;color:#fff;white-space:nowrap;}
+.xu-terms{position:absolute;left:-1px;top:735px;width:395px;text-align:center;font-family:'Geist',var(--ix-font);font-size:13.5px;line-height:22.3px;color:#8E8B99;
+  opacity:0;transition:opacity 500ms var(--ix-out) 450ms;}
+.ix-signup.is-on .xu-terms{opacity:1;}
+.xu-terms b{color:#F2F1F6;font-weight:600;}
+.xu-sheet > *{opacity:0;transform:translateY(10px);transition:opacity 450ms var(--ix-out),transform 550ms var(--ix-out);}
+.ix-signup.is-on .xu-sheet > *{opacity:1;transform:none;}
+.ix-signup.is-on .xu-sheet > *:nth-child(2){transition-delay:80ms;}
+.ix-signup.is-on .xu-sheet > *:nth-child(3){transition-delay:140ms;}
+.ix-signup.is-on .xu-sheet > *:nth-child(4){transition-delay:200ms;}
+.ix-signup.is-on .xu-sheet > *:nth-child(1){transition-delay:300ms;}
+
+/* ================= 3 · BEATS ================= */
+/* same canvas as the rest of the flow (revamp.css .app + .aurora): deep indigo, a violet glow low left, a dusk glow top right */
+.ix-beats{background:#0F0D25;overflow:hidden;}
+.ix-beats::before,.ix-beats::after{content:"";position:absolute;left:50%;top:calc(50% + 23px);border-radius:50%;transform-origin:0 0;pointer-events:none;}
+.ix-beats::before{width:339px;height:812px;background:#8982FF;opacity:.16;filter:blur(100px);translate:calc(-50% - 214.5px) calc(-50% + 700px);rotate:-105.39deg;}
+.ix-beats::after{width:193px;height:432px;background:#3B368C;opacity:.22;filter:blur(65px);translate:calc(-50% + 246.6px) calc(-50% - 265.6px);rotate:27.04deg;}
+.xb{z-index:1;}
+.xb{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);padding:0 34px;text-align:center;font-weight:600;font-size:26px;line-height:1.3;letter-spacing:-.02em;color:var(--ix-text);}
+.xb .xw{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(14px);}
+.xb .xw.soft{color:#A29EB8;}
+.xb .xw.em{color:var(--ix-lilac);}
+.xb.play .xw{animation:ix-wIn 580ms var(--ix-out) forwards;}
+.xb.out .xw{animation:ix-wOut 440ms var(--ix-out) forwards;}
+@keyframes ix-wIn{to{opacity:1;filter:blur(0);transform:none;}}
+@keyframes ix-wOut{from{opacity:1;filter:blur(0);transform:none;}to{opacity:0;filter:blur(5px);transform:translateY(-9px);}}
+
+/* ================= 4 · FEATURE SLIDES ================= */
+.ix-slides{background:radial-gradient(circle farthest-corner at 50% 50%,rgba(108,99,255,.15) 0%,transparent 62%),radial-gradient(ellipse 70% 38% at 108% 26%,rgba(155,127,232,.10) 0%,transparent 62%),radial-gradient(ellipse 80% 40% at 50% 112%,rgba(83,72,232,.12) 0%,transparent 60%),var(--ix-ink);}
+.xf-horizon{position:absolute;left:50%;bottom:0;width:673px;height:412px;margin-left:-336.5px;border-radius:50% 50% 0 0;
+  background:linear-gradient(180deg,#14101E 0%,#141020 46%,#000 100%);border-top:1px solid rgba(139,132,255,.42);box-shadow:0 -30px 70px -26px rgba(108,99,255,.32);
+  transform:translateY(40px);opacity:0;transition:transform 900ms var(--ix-ease),opacity 600ms var(--ix-out);}
+.ix-slides.is-on .xf-horizon{transform:none;opacity:1;}
+.xf-orbit{position:absolute;left:77px;top:108px;width:239px;height:496px;}
+/* each phone rides a circle whose centre sits far below the screen: a radial sweep */
+.xf-phone{position:absolute;inset:0;transform-origin:50% 330%;transform:rotate(16deg);opacity:0;will-change:transform,opacity;
+  filter:drop-shadow(0 34px 40px rgba(0,0,0,.65)) drop-shadow(0 0 40px rgba(108,99,255,.18));}
+.xf-phone.on{transform:rotate(0deg);opacity:1;}
+.xf-phone.past{transform:rotate(-16deg);opacity:0;}
+.xf-phone.anim{transition:transform 950ms var(--ix-ease),opacity 700ms var(--ix-ease);}
+.xf-frame{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.xf-screen{position:absolute;left:6px;top:9px;width:228px;height:477px;border-radius:31px;overflow:hidden;background:#000;}
+.xf-screen video{position:absolute;display:block;}
+.xf-island{position:absolute;left:50%;top:10px;width:72px;height:21px;margin-left:-36px;border-radius:12px;background:#000;}
+.xf-dots{position:absolute;left:50%;top:633px;transform:translateX(-50%);display:flex;gap:6px;height:6px;}
+.xf-dots i{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.22);transition:width 500ms var(--ix-ease),background 500ms var(--ix-ease);cursor:pointer;}
+.xf-dots i.on{width:20px;background:#8B84FF;}
+.xf-title{position:absolute;left:24px;right:24px;top:668px;text-align:center;font-weight:600;font-size:23px;line-height:29.4px;letter-spacing:-.3px;color:var(--ix-text);
+  transition:opacity 280ms var(--ix-ease),transform 360ms var(--ix-ease),filter 280ms var(--ix-ease);}
+.xf-title.swap{opacity:0;transform:translateY(6px);filter:blur(3px);}
+.ix .xf-cta{position:absolute;left:24px;top:772px;width:345px;height:52px;border-radius:999px;background:linear-gradient(180deg,#FFFFFF 0%,#EDEBF6 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 30px -14px rgba(245,244,250,.35);font-weight:600;font-size:16px;line-height:20px;color:#0D0B16;
+  transition:transform 140ms var(--ix-out);}
+.ix .xf-cta:active{transform:scale(.97);}
+.xf-cta,.xf-dots,.xf-title{opacity:0;}
+.ix-slides.is-on .xf-cta,.ix-slides.is-on .xf-dots{opacity:1;transition:opacity 600ms var(--ix-out) 300ms;}
+.ix-slides.is-on .xf-title:not(.swap){opacity:1;}
+
+@media (prefers-reduced-motion:reduce){
+  .ix *,.ix *::before{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important;}
+}
+
+/* shooting star into the logo (splash) */
+.xs-star{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2;}
+.xs-head{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#fff;
+  box-shadow:0 0 10px 3px rgba(255,255,255,.9),0 0 26px 8px rgba(157,150,255,.75),0 0 56px 14px rgba(108,99,255,.4);}
+.xs-tail{position:absolute;right:0;top:-1.5px;width:190px;height:3px;border-radius:3px;transform-origin:100% 50%;
+  background:linear-gradient(90deg,rgba(108,99,255,0),rgba(157,150,255,.45) 55%,rgba(255,255,255,.95));filter:blur(.4px);}
+.xs-flash{position:absolute;left:196.5px;top:394px;width:180px;height:180px;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 0%,rgba(190,185,255,.55) 18%,rgba(108,99,255,.22) 45%,rgba(108,99,255,0) 70%);}
+.xs-ring{position:absolute;inset:38px;border-radius:50%;border:1.5px solid rgba(214,210,255,.8);opacity:0;}

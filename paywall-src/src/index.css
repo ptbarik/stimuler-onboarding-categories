@@ -1,0 +1,419 @@
+@import "tailwindcss";
+
+/* Inter Display for the page, Instrument Serif italic for the box's sticker
+   and the gold card, Poppins for the proof band and the quotes, Urbanist for
+   the signatures and the 92%, Geist for the FAQ chip, Manrope for the proof
+   band's eyebrows — each where the Paper node sets it. */
+@font-face{font-family:'Inter Display';font-weight:400;font-display:swap;src:url('/paywall/fonts/interdisplay-400.woff2') format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:500;font-display:swap;src:url('/paywall/fonts/interdisplay-500.woff2') format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:600;font-display:swap;src:url('/paywall/fonts/interdisplay-600.woff2') format('woff2')}
+@font-face{font-family:'Inter Display';font-weight:700;font-display:swap;src:url('/paywall/fonts/interdisplay-700.woff2') format('woff2')}
+@font-face{font-family:'Inter Display';font-style:italic;font-weight:700;font-display:block;src:url('/paywall/fonts/interdisplay-700i.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;src:url('/paywall/fonts/instrumentserif-italic.woff2') format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:600;font-display:swap;src:url('/paywall/fonts/geistmono-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:400;font-display:swap;src:url('/paywall/fonts/poppins-400.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;font-display:swap;src:url('/paywall/fonts/poppins-600.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-weight:700;font-display:swap;src:url('/paywall/fonts/poppins-700.woff2') format('woff2')}
+@font-face{font-family:'Geist';font-weight:500;font-display:swap;src:url('/paywall/fonts/geist.woff2') format('woff2')}
+@font-face{font-family:'Manrope';font-weight:200 800;font-display:swap;src:url('/paywall/fonts/manrope.woff2') format('woff2')}
+@font-face{font-family:'Urbanist';font-weight:400 700;font-display:swap;src:url('/paywall/fonts/urbanist-var.woff2') format('woff2')}
+@font-face{font-family:'Urbanist';font-weight:700;font-style:italic;font-display:swap;src:url('/paywall/fonts/urbanist-700i.woff2') format('woff2')}
+
+:root{
+  --id:'Inter Display',system-ui,-apple-system,sans-serif;
+  --pp:'Poppins',system-ui,-apple-system,sans-serif;
+  --ur:'Urbanist',system-ui,-apple-system,sans-serif;
+  --gold-text:linear-gradient(90deg,#EAB259 0%,#FFE292 52%,#EAB259 100%);
+}
+
+*{ -webkit-tap-highlight-color:transparent; box-sizing:border-box }
+html,body{ margin:0; background:#060509 }
+body{ font-family:var(--id); -webkit-font-smoothing:antialiased; color:#fff }
+button{ background:none; border:0; padding:0; font:inherit; cursor:pointer; color:inherit }
+p{ margin:0 }
+
+.font-id{ font-family:var(--id) }
+.font-serif-i{ font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400 }
+.font-display-i{ font-family:'Inter Display',system-ui,sans-serif; font-style:italic; font-weight:700 }
+
+.no-bar{ scrollbar-width:none; -ms-overflow-style:none }
+.no-bar::-webkit-scrollbar{ display:none; width:0; height:0 }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.01ms !important; transition-duration:.01ms !important }
+}
+
+/* ── the offer paywall (Paper `2`) ───────────────────────────────── */
+
+.dp-close{position:absolute;left:24px;top:66px;width:30px;height:30px;border-radius:999px;z-index:20;
+  border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+
+.dp-head{position:absolute;left:24px;top:calc(404px + var(--hshift,0px));width:364px;margin:0;display:flex;flex-direction:column;align-items:center;
+  font-family:var(--id);font-weight:700;font-size:28px;line-height:32px;letter-spacing:-.02em;color:#fff;text-align:center}
+
+/* proof band */
+.dp-proof{position:absolute;left:calc(50% + .5px);translate:-50%;top:calc(474px + var(--shift,0px));width:569px;height:145px;overflow:hidden}
+.dp-pitem{position:absolute;left:0;top:50%;display:flex;align-items:center;justify-content:center;gap:16px;
+  transform-origin:50% 50%;will-change:transform,opacity;
+  transition:transform .62s cubic-bezier(.3,.8,.25,1),opacity .5s linear}
+.dp-pitem .lr{width:47.78px;flex:none;display:grid;place-items:center}
+.dp-pitem .lr img{width:100%;display:block}
+.dp-pitem .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
+.dp-pitem .eyebrow{font-family:'Manrope',sans-serif;font-weight:600;font-size:7.96px;line-height:86%;letter-spacing:.34em;color:#fff;white-space:nowrap}
+.dp-pitem .big{font-family:var(--pp);font-weight:400;font-size:29.23px;line-height:25px;letter-spacing:-.02em;color:#fff;text-align:center;white-space:pre-line}
+.dp-pitem .sub{font-family:var(--pp);font-weight:400;font-size:12px;line-height:14px;letter-spacing:-.02em;color:#fff;text-align:center;white-space:pre-line}
+
+/* premium benefits */
+.dp-panel{position:absolute;left:0;top:calc(608px + var(--pshift,0px));width:412px;height:388px;border-radius:28px;background:var(--panel)}
+.dp-panel .eyebrow{position:absolute;left:27px;top:28px;font-family:var(--id);font-weight:500;font-size:11px;line-height:14px;letter-spacing:.2em;
+  background:linear-gradient(90deg,#B09A6E 0%,#FFF0C9 52%,#E6C88B 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dp-panel h2{position:absolute;left:27px;top:57px;margin:0;width:358px;font-family:var(--id);font-weight:700;font-size:26px;line-height:35px;letter-spacing:-.035em;
+  background:var(--gold-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+/* the node's grid: two rows from y 162, 19 apart, cards 145 tall */
+.dp-panel .grid4{position:absolute;left:20px;right:20px;top:162px;display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:19px}
+.bcard{min-height:145px;border-radius:18px;padding:18px 15px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;
+  background:var(--bcard);border:1px solid var(--bline)}
+.bcard img{width:34px;height:34px;object-fit:contain;filter:brightness(1.15)}
+.bcard .tx{display:flex;flex-direction:column;gap:6px}
+.bcard .t{font-family:var(--id);font-weight:600;font-size:14px;line-height:19px;letter-spacing:-.01em;color:#fff}
+.bcard .s{font-family:var(--id);font-weight:400;font-size:12px;line-height:17px;color:rgba(255,255,255,.56)}
+
+/* section chips: the node's dark fill and half-pixel gold outline */
+.dp-chip{display:inline-flex;align-items:center;justify-content:center;height:38px;padding:0 16px;border-radius:10px;
+  background:var(--chip);outline:.5px solid #FFC96E;filter:drop-shadow(0 -2px 6.34px rgba(0,0,0,.2))}
+.dp-chip span{font-family:var(--id);font-weight:500;font-size:14px;line-height:1;color:#fff}
+.dp-chip.geist span{font-family:'Geist',sans-serif;font-size:13.73px}
+
+/* learners */
+.dp-learners{position:absolute;left:27px;top:calc(1134px + var(--lshift,0px));width:385px;display:flex;flex-direction:column;align-items:flex-start}
+.dp-learners .claimrow{position:relative;margin-top:20px;width:341.16px;height:170.9px}
+.dp-learners .tro{position:absolute;left:9px;top:7px;width:162px;height:165px;object-fit:contain;object-position:50% 100%}
+.dp-learners .claim{position:absolute;left:164px;top:21px;width:169.95px;display:flex;flex-direction:column;align-items:flex-end}
+.dp-learners .fig{height:68px;display:flex;align-items:center;font-family:var(--ur);font-weight:600;font-size:72px;line-height:32px;
+  background:linear-gradient(133.55deg,#FFF7C8 13%,#C68D40 85%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dp-learners .ln{width:169.95px;text-align:right;font-family:var(--pp);font-weight:400;font-size:18px;line-height:20px;
+  background:linear-gradient(136.7deg,#FFF7C8 .5%,#C68D40 83.5%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dp-learners .trow{width:385px;display:flex;gap:11.76px;overflow-x:auto;overflow-y:hidden;padding-right:27px;scroll-snap-type:x mandatory}
+.tcard{position:relative;flex:none;width:294.12px;height:372.56px;border-radius:16px;scroll-snap-align:start;
+  background:var(--tcard);filter:drop-shadow(0 -2px 6.34px rgba(0,0,0,.2))}
+.tcard .ph{position:absolute;left:88.24px;top:27.42px;width:117.65px;height:117.65px;border-radius:13.45px;
+  border:2.94px solid rgba(99,77,51,.42);overflow:hidden}
+.tcard .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .body{position:absolute;left:24.77px;top:165.66px;width:244.59px;display:flex;flex-direction:column;align-items:center;gap:18.63px}
+.tcard .q{width:244.59px;font-family:var(--pp);font-weight:400;font-size:15.69px;line-height:25.49px;text-align:center;color:#D4D4D4}
+.tcard .who{display:flex;flex-direction:column;align-items:center}
+.tcard .nm{font-family:var(--ur);font-style:italic;font-weight:700;font-size:19.61px;line-height:26px;color:#fff;white-space:nowrap}
+.tcard .ro{font-family:var(--ur);font-style:italic;font-weight:700;font-size:11.76px;line-height:20px;color:#FFBE4D;white-space:nowrap}
+
+/* faq */
+.dp-faq{position:absolute;left:calc(50% - .5px);translate:-50%;top:calc(1790px + var(--lshift,0px));width:335px;display:flex;flex-direction:column;align-items:flex-start;gap:36px}
+.dp-faq .list{width:317.79px;display:flex;flex-direction:column}
+.fq{width:316.82px;cursor:pointer}
+.fq .r{display:flex;align-items:center;justify-content:space-between;gap:11.03px;min-height:29.41px}
+.fq p{font-family:var(--id);font-weight:400;font-size:14px;line-height:19.6px;color:#fff}
+.fq .cv{flex:none;width:29.41px;height:29.41px;display:grid;place-items:center;color:#fff;transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+.fq.open .cv{transform:rotate(180deg)}
+.ans{overflow:hidden;transition:height .3s cubic-bezier(.2,.7,.2,1)}
+.ans p{width:290px;padding-top:8px;font-size:13px;line-height:20px;color:rgba(255,255,255,.62)}
+.fqr{width:300.4px;height:1px;margin:11px 0 11px 17.38px;background:var(--rule)}
+
+/* the glass sheet */
+.dp-sheet{position:relative;isolation:isolate;width:412px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 20px 10px;
+  border-top:1px solid var(--sheet-line);border-radius:22px 22px 0 0;
+  box-shadow:inset 1px 0 0 var(--sheet-side),inset -1px 0 0 var(--sheet-side),inset 0 1px 0 rgba(255,255,255,.07),0 -20px 44px rgba(0,0,0,.35)}
+/* the first paywall's glass: the pane refracts and frosts what is behind it
+   (set inline — it is url(#…) in Chrome and a blur elsewhere), its tint over
+   that, and the −45° sheen off the top-left corner over both */
+.dp-sheet .pane{position:absolute;inset:0;z-index:-2;border-radius:inherit;pointer-events:none}
+.dp-sheet .sheen{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.035) 26%,rgba(255,255,255,0) 54%)}
+.dp-sheet .reassure{display:flex;align-items:center;gap:8px}
+.dp-sheet .reassure span{font-family:var(--id);font-weight:500;font-size:12px;line-height:16px;color:rgba(255,255,255,.92)}
+.dp-sheet .plans{width:372px;display:flex;gap:12px}
+.dp-sheet .plan{flex:1 1 0;height:88px;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;
+  transition:background .24s cubic-bezier(0,0,.2,1),border-color .24s cubic-bezier(0,0,.2,1)}
+.dp-sheet .plan .top{display:flex;align-items:center;justify-content:space-between}
+.dp-sheet .plan .lab{font-family:var(--id);font-weight:500;font-size:15px;line-height:18px;color:#fff;white-space:nowrap}
+.dp-sheet .plan .save{border-radius:4px;padding:1px 7px;background:linear-gradient(90deg,#FFB85B 0%,#FFEB9D 50%,#FFC341 100%);
+  font-family:var(--id);font-weight:600;font-size:12px;line-height:16px;white-space:nowrap}
+.dp-sheet .plan .pr{font-family:var(--id);font-weight:600;font-size:22px;line-height:28px;color:#fff;white-space:nowrap}
+.dp-sheet .plan .nt{font-family:var(--id);font-weight:500;font-size:11px;line-height:14px;color:var(--note);white-space:nowrap}
+.dp-sheet .cta{position:relative;width:372px;height:54px;flex:none;border-radius:999px;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(90deg,#DB992F 0%,#FFE090 50%,#DB992F 100%);box-shadow:0 8px 24px rgba(219,153,47,.30)}
+.dp-sheet .cta span{font-family:var(--id);font-weight:600;font-size:21px;line-height:26px;color:#130800}
+/* the node's sheen, at rest — the CTA is static */
+.dp-sheet .cta i{position:absolute;left:0;top:0;width:26px;height:100px;background:rgba(255,255,255,.28);
+  transform-origin:0 0;transform:translate(41px,-20px) rotate(24deg);pointer-events:none}
+.dp-sheet .later{padding:2px 0 4px;font-family:var(--id);font-weight:500;font-size:15px;line-height:20px}
+.dp-sheet .home{width:134px;height:5px;border-radius:999px;background:rgba(255,255,255,.85)}
+
+/* the countdown tab: a pill under the box, the App Open ticket's stub laid
+   on its side — clock, label, and the two figures, bare: boxing each figure
+   inside the pill read as boxes in a box */
+.dp-timer{position:absolute;left:50%;translate:-50%;top:calc(368px + var(--tshift,0px));height:34px;display:flex;align-items:center;gap:9px;
+  padding:0 16px 0 14px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(231,202,121,.22)}
+.dp-timer .lab{display:flex;align-items:center;gap:7px;font-family:'Geist Mono',monospace;font-weight:600;font-size:10px;
+  line-height:12px;letter-spacing:.12em;color:#E7CA79;white-space:nowrap}
+.dp-timer .fig{display:flex;align-items:center;gap:2px}
+.dp-timer .fig b{min-width:20px;text-align:center;
+  font-family:var(--id);font-weight:700;font-size:15px;line-height:18px;color:#FFE292;font-feature-settings:"tnum"}
+.dp-timer .fig i{font-style:normal;font-family:var(--id);font-weight:600;font-size:14px;color:#E7CA79}
+
+/* ── the first paywall (card-sway) ─────────────────────────────── */
+.glows{position:absolute;left:0;top:0;width:412px;height:386px;pointer-events:none;overflow:visible}
+.glows i{position:absolute;display:block;border-radius:50%}
+.g1{width:516.69px;height:230.56px;left:-18.55px;top:28.22px;background:rgba(59,54,140,.35);filter:blur(145.277px)}
+.g2{width:336.32px;height:230.56px;left:262.91px;top:145.12px;background:rgba(59,54,140,.12);mix-blend-mode:plus-lighter;filter:blur(48.4256px)}
+.g3{width:302.65px;height:139.21px;left:285.91px;top:-10.1px;background:#3B368C;mix-blend-mode:plus-lighter;filter:blur(96.8512px);transform:rotate(-29.71deg)}
+
+/* ── the contour lines, radiating from the card ─────────────────── */
+.ripple-ring{
+  transform-box:view-box; transform-origin:206px 200px;
+  animation:ripple 6s linear infinite; opacity:0;
+}
+@keyframes ripple{
+  0%   { transform:scale(.18); opacity:0 }
+  12%  { opacity:.22 }
+  55%  { opacity:.12 }
+  100% { transform:scale(1.25); opacity:0 }
+}
+
+/* ── the card: a gyro ─────────────────────────────────────────────
+   The card stays put, centred and upright, and turns in depth without ever
+   stopping: one continuous sweep from left-edge-forward to right-edge-forward
+   and back, on a sine curve (alternate, easeInOutSine) — so it eases only as
+   it turns round at each end and passes through flat at full speed, never
+   resting. 2.6s each way.
+
+   The light rides the same curve: the sheen slides across the face as the
+   card turns and back again on the return, and the glow underneath swings
+   to whichever edge is forward. The halo behind breathes on its own slower
+   beat so the two never pulse together. */
+.card-stage{ perspective:900px }
+.card-gyro{
+  transform-style:preserve-3d;
+  animation:gyro 2.6s cubic-bezier(.37,0,.63,1) infinite alternate;
+  will-change:transform;
+}
+@keyframes gyro{
+  from { transform:rotateX(2deg) rotateY(15deg) }
+  to   { transform:rotateX(2deg) rotateY(-15deg) }
+}
+.card-glow{ animation:glow 2.6s cubic-bezier(.37,0,.63,1) infinite alternate }
+@keyframes glow{
+  from { transform:translateX(-24px) scale(1.1) }
+  to   { transform:translateX(24px) scale(1.1) }
+}
+.card-halo{
+  position:absolute; left:50%; top:50%; width:420px; height:300px; margin:-150px 0 0 -210px;
+  border-radius:50%; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(240,190,90,.28) 0%, rgba(240,190,90,.10) 45%, rgba(240,190,90,0) 100%);
+  animation:halo 3.4s cubic-bezier(.37,0,.63,1) infinite alternate;
+}
+@keyframes halo{
+  from { transform:scale(.86); opacity:.6 }
+  to   { transform:scale(1.08); opacity:1 }
+}
+.card-shine{
+  position:absolute; top:-70px; left:0; width:80px; height:340px; pointer-events:none; z-index:1;
+  background:linear-gradient(90deg,rgba(255,250,228,0) 0%,rgba(255,250,228,.3) 30%,rgba(255,255,255,.7) 50%,rgba(255,250,228,.3) 70%,rgba(255,250,228,0) 100%);
+  filter:blur(2px);
+  animation:shine 2.6s cubic-bezier(.37,0,.63,1) infinite alternate;
+}
+.card-shine::after{
+  content:''; position:absolute; top:0; bottom:0; left:52px; width:6px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));
+}
+@keyframes shine{
+  from { transform:translateX(-90px) rotate(24deg) }
+  to   { transform:translateX(320px) rotate(24deg) }
+}
+@media (prefers-reduced-motion: reduce){
+  .card-gyro,.card-glow,.card-halo,.card-shine,.ripple-ring{ animation:none }
+}
+
+
+/* ── Christmas ───────────────────────────────────────────────────── */
+
+.xm-eyebrow{font-family:var(--id);font-weight:600;font-size:11px;line-height:14px;letter-spacing:.24em;
+  background:linear-gradient(90deg,#B09A6E 0%,#FFF0C9 52%,#E6C88B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xm-eyebrow.cold{background:linear-gradient(90deg,#9FA8E8 0%,#EEF2FF 52%,#B7BFF0 100%);-webkit-background-clip:text;background-clip:text}
+.xm-h{font-family:var(--id);font-weight:700;font-size:30px;line-height:35px;letter-spacing:-.02em;color:#fff}
+.xm-hint{font-size:15px;font-weight:500;color:rgba(255,255,255,.78)}
+
+/* the timer under the wreath: simple — a fine gold outline, no glow */
+.ember-timer{background:rgba(255,255,255,.03);border-color:rgba(231,202,121,.32);box-shadow:none}
+.ember-timer .lab{color:#E7CA79}
+.ember-timer .fig b{color:#FFE292}
+.ember-timer .fig i{color:#E7CA79}
+
+/* ── the fire ──
+   The first-lesson streak flame: each layer morphs between three outlines
+   (CSS d: path()), so the tongues stretch, lean and split like flame. Same
+   paths and periods as the streak (1.5 / 1.3 / 1.1s, alternate); the side
+   flames run slower and offset so the fire never repeats as a whole. */
+.fire .fl-layer{transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .75s cubic-bezier(.2,1.45,.35,1)}
+.fire.lit .fl-layer{transform:none}
+.fire .fl-layer-2{transition-delay:0s}
+.fire .fl-layer-1{transition-delay:.1s}
+.fire .fl-layer-0{transition-delay:.22s}
+.fire .side .fl-layer{transition-delay:.32s}
+.fire .fire-heat{opacity:0;transition:opacity .9s ease .2s;transform-box:fill-box;transform-origin:50% 70%}
+.fire.lit .fire-heat{opacity:1;animation:heat 1.6s ease-in-out infinite alternate}
+.fire-body{transform-box:fill-box;transform-origin:50% 100%}
+.fire.lit .fire-body{animation:ignite-pop .9s cubic-bezier(.2,.7,.2,1) .15s both}
+@keyframes ignite-pop{0%{transform:scale(.9)}35%{transform:scale(1.14,1.1)}60%{transform:scale(.97,1.02)}80%{transform:scale(1.02)}100%{transform:scale(1)}}
+.fire .flame{transform-box:fill-box;transform-origin:50% 100%;animation:fsw 2.2s ease-in-out infinite alternate}
+.fire .fo{animation:fo1 1.5s ease-in-out infinite alternate}
+.fire .fm{animation:fm1 1.3s ease-in-out infinite alternate}
+.fire .fi{animation:fi1 1.1s ease-in-out infinite alternate}
+.fire .side-l .fo{animation-duration:1.9s;animation-delay:-.6s}
+.fire .side-l .fm{animation-duration:1.6s;animation-delay:-.3s}
+.fire .side-l .fi{animation-duration:1.35s;animation-delay:-.9s}
+.fire .side-r .fo{animation-duration:1.7s;animation-delay:-1.1s}
+.fire .side-r .fm{animation-duration:1.45s;animation-delay:-.7s}
+.fire .side-r .fi{animation-duration:1.25s;animation-delay:-.2s}
+.fire .side-l{animation-duration:2.6s;animation-delay:-.8s}
+.fire .side-r{animation-duration:2.4s;animation-delay:-1.4s}
+@keyframes fo1{0%{d:path('M80 197C42 197 16 172 16 136C16 110 24 90 30 70C36 84 44 94 56 98C50 52 58 44 84 4C90 34 106 56 120 86C124 74 128 64 134 56C144 82 146 106 146 136C146 172 118 197 80 197Z')}50%{d:path('M80 197C42 197 16 172 16 136C16 110 24 90 26 66C32 80 40 90 52 94C46 48 66 42 92 2C98 32 114 54 124 92C128 80 132 70 138 62C148 88 146 106 146 136C146 172 118 197 80 197Z')}100%{d:path('M80 197C42 197 16 172 16 136C16 110 24 90 34 74C40 88 48 98 60 102C54 56 52 48 78 8C84 38 100 60 116 80C120 68 124 58 130 50C140 76 146 106 146 136C146 172 118 197 80 197Z')}}
+@keyframes fm1{0%{d:path('M80 197C49.6 197 28.8 178.5 28.8 151.9C28.8 132.6 35.2 117.8 40 103C44.8 113.4 51.2 120.8 60.8 123.7C56 89.7 62.4 83.8 83.2 54.2C88 76.4 100.8 92.7 112 114.9C115.2 106 118.4 98.6 123.2 92.7C131.2 111.9 132.8 129.7 132.8 151.9C132.8 178.5 110.4 197 80 197Z')}50%{d:path('M80 197C49.6 197 28.8 178.5 28.8 151.9C28.8 132.6 35.2 117.8 36.8 100.1C41.6 110.4 48 117.8 57.6 120.8C52.8 86.7 68.8 82.3 89.6 52.7C94.4 74.9 107.2 91.2 115.2 119.3C118.4 110.4 121.6 103 126.4 97.1C134.4 116.3 132.8 129.7 132.8 151.9C132.8 178.5 110.4 197 80 197Z')}100%{d:path('M80 197C49.6 197 28.8 178.5 28.8 151.9C28.8 132.6 35.2 117.8 43.2 106C48 116.3 54.4 123.7 64 126.7C59.2 92.7 57.6 86.7 78.4 57.1C83.2 79.3 96 95.6 108.8 110.4C112 101.5 115.2 94.1 120 88.2C128 107.5 132.8 129.7 132.8 151.9C132.8 178.5 110.4 197 80 197Z')}}
+@keyframes fi1{0%{d:path('M80 194C58.4 194 43.3 181.3 43.3 162.2C43.3 147.4 47.6 136.8 51.9 124C56.2 134.6 62.7 141 71.4 143.1C69.2 115.6 71.4 100.7 86.5 90.1C90.8 113.4 110.2 130.4 114.6 145.2C116.7 151.6 117.8 155.8 117.8 162.2C117.8 181.3 101.6 194 80 194Z')}50%{d:path('M80 194C58.4 194 43.3 181.3 43.3 162.2C43.3 147.4 47.6 136.8 49.8 119.8C54.1 130.4 60.6 136.8 69.2 138.9C67 111.3 77.8 105 93 94.4C97.3 117.7 110.2 130.4 114.6 145.2C116.7 151.6 117.8 155.8 117.8 162.2C117.8 181.3 101.6 194 80 194Z')}100%{d:path('M80 194C58.4 194 43.3 181.3 43.3 162.2C43.3 147.4 47.6 136.8 54.1 128.3C58.4 138.9 64.9 145.2 73.5 147.4C71.4 119.8 67 96.5 82.2 85.9C86.5 109.2 110.2 130.4 114.6 145.2C116.7 151.6 117.8 155.8 117.8 162.2C117.8 181.3 101.6 194 80 194Z')}}
+@keyframes fsw{0%{transform:scale(1,1)}100%{transform:scale(.98,1.03)}}
+@keyframes heat{from{transform:scale(.94);opacity:.85}to{transform:scale(1.06);opacity:1}}
+
+/* ── the hearth ── */
+.hearth .cold-veil{opacity:.6;transition:opacity 1.5s ease .25s}
+.hearth.lit .cold-veil{opacity:0}
+.hearth .warm-light{opacity:0;transition:opacity 1.3s ease .2s}
+.hearth.lit .warm-light{opacity:1}
+.hearth .box-glow{opacity:.1;transition:opacity 1s ease .12s;transform-box:fill-box;transform-origin:50% 80%}
+.hearth.lit .box-glow{opacity:1;animation:heat 1.9s ease-in-out infinite alternate}
+.hearth .log-glow{opacity:0;transition:opacity 1s ease .4s;filter:blur(2px)}
+.hearth.lit .log-glow{opacity:.8}
+.hearth .ember{animation:ember 2.2s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes ember{from{opacity:.3}to{opacity:1}}
+.hearth .wreath-halo{opacity:0;transition:opacity 1.1s ease .9s}
+.hearth.lit .wreath-halo{opacity:1}
+.hearth .wreath-offer{opacity:0;transform:scale(.8);transform-box:fill-box;transform-origin:50% 50%;
+  transition:opacity .8s ease 1.05s,transform 1s cubic-bezier(.2,1.5,.4,1) 1.05s}
+.hearth.lit .wreath-offer{opacity:1;transform:none}
+.hearth .bulb-glass{fill:#4A4232;transition:fill .25s ease var(--d)}
+.hearth.lit .bulb-glass{fill:var(--on)}
+.hearth .bulb-glow{opacity:0;transition:opacity .35s ease var(--d)}
+.hearth.lit .bulb-glow{opacity:.6}
+.hearth.lit .bulb{animation:twinkle-b var(--tw) ease-in-out infinite alternate;animation-delay:calc(var(--d) + .5s)}
+@keyframes twinkle-b{from{opacity:1}to{opacity:.62}}
+.hearth .candle-flame{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 100%;
+  transition:opacity .3s ease var(--d),transform .55s cubic-bezier(.2,1.6,.4,1) var(--d)}
+.hearth.lit .candle-flame{opacity:1;transform:none}
+.hearth .cf{transform-box:fill-box;transform-origin:50% 100%;animation:candle .9s ease-in-out infinite alternate}
+@keyframes candle{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.95,1.06) skewX(-3deg)}100%{transform:scale(1.03,.95) skewX(2deg)}}
+
+.ember-rise{position:absolute;border-radius:999px;background:radial-gradient(circle,#FFE7A8 0%,#FF9A3C 55%,rgba(255,120,40,0) 100%);
+  opacity:0;animation:ember-rise 3s ease-out infinite}
+@keyframes ember-rise{
+  0%{opacity:0;transform:translate(0,0) scale(1)}
+  12%{opacity:1}
+  70%{opacity:.7}
+  100%{opacity:0;transform:translate(var(--dx),-170px) scale(.4)}
+}
+
+/* ── Rudolph ── */
+.bob{animation:bob .38s ease-in-out infinite alternate}
+.bob-0{animation-delay:-.25s}
+.bob-1{animation-delay:-.12s}
+.bob-2{animation-delay:0s}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+.deer.flying .leg-fb,.deer.flying .leg-ff{animation:gallop-f .38s ease-in-out infinite alternate}
+.deer.flying .leg-bb,.deer.flying .leg-bf{animation:gallop-b .38s ease-in-out infinite alternate}
+@keyframes gallop-f{from{rotate:-10deg}to{rotate:8deg}}
+@keyframes gallop-b{from{rotate:8deg}to{rotate:-10deg}}
+.twinkle{animation:twinkle 2.6s ease-in-out infinite alternate;transform-box:view-box}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+.rudolph .nose-bloom{transition:r .4s ease,opacity .4s ease}
+.rudolph.beam-on .nose-bloom{animation:nose 1.6s ease-in-out infinite alternate}
+@keyframes nose{from{opacity:.8}to{opacity:1}}
+.rudolph .beam{transform-box:view-box;transform:scale(0);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1),opacity .2s ease}
+.rudolph.beam-on .beam{transform:none;opacity:1;animation:beam-hum 2.8s ease-in-out .6s infinite alternate}
+@keyframes beam-hum{from{opacity:1}to{opacity:.82}}
+.rudolph .disk{transform-box:view-box;opacity:0;transform:scale(.86)}
+.rudolph.beam-on .disk{animation:disk-on .7s ease-out .3s forwards}
+@keyframes disk-on{
+  0%{opacity:0;transform:scale(.86)}
+  20%{opacity:.75}
+  32%{opacity:.2}
+  46%{opacity:.9;transform:scale(.97)}
+  58%{opacity:.45}
+  100%{opacity:1;transform:scale(1)}
+}
+
+/* the close pass gallops faster */
+.bob.fast{animation-duration:.26s}
+
+/* Rudolph, close up */
+.rface .lid{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0;animation:blink 4.6s ease-in-out .8s infinite}
+@keyframes blink{0%,90%,100%{transform:scaleY(0)}93%,95%{transform:scaleY(1)}}
+.rface .ant-bulb{animation:twinkle-b 1.6s ease-in-out infinite alternate}
+.rface .nose-halo{opacity:.25;transition:opacity .6s ease;transform-box:fill-box;transform-origin:50% 50%}
+.rface.lit .nose-halo{opacity:1;animation:halo-breathe 2.4s ease-in-out .6s infinite alternate}
+@keyframes halo-breathe{from{transform:scale(.94)}to{transform:scale(1.06)}}
+.rface .nose-inner{opacity:0;transition:opacity .5s ease}
+.rface.lit .nose-inner{opacity:1}
+.rface .nose-offer{opacity:0;transform:scale(.9);transform-box:fill-box;transform-origin:50% 50%}
+.rface.lit .nose-offer{animation:nose-on .8s ease-out .15s forwards}
+@keyframes nose-on{
+  0%{opacity:0;transform:scale(.9)}
+  22%{opacity:.8}
+  34%{opacity:.2}
+  50%{opacity:1;transform:scale(.98)}
+  62%{opacity:.55}
+  100%{opacity:1;transform:scale(1)}
+}
+
+/* over the antlers the close needs a backing to stay legible */
+.dp-close.backed{background:rgba(13,11,26,.62);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.28)}
+
+
+/* Rudolph's head: lowered as he arrives at the lens, then lifted */
+.rface .rhead{transform-box:view-box;transform-origin:206px 372px;transition:transform .75s cubic-bezier(.3,1.25,.4,1)}
+.rface.pose-down .rhead{transform:translateY(64px) scale(1.04,.72);transition:none}
+.rface .eye-red{opacity:.15;transition:opacity .6s ease}
+.rface.lit .eye-red{opacity:.75}
+.rface .nose-spill{opacity:.15;transition:opacity .7s ease}
+.rface.lit .nose-spill{opacity:1}
+
+/* the walk: a step bob and the legs taking turns */
+.walking .walk-body{animation:walk-bob .3s ease-in-out infinite alternate}
+@keyframes walk-bob{from{transform:translateY(-2px) rotate(-1.2deg)}to{transform:translateY(1px) rotate(1.2deg)}}
+.walking .wleg{transform-box:fill-box;transform-origin:50% 0;animation:step .3s ease-in-out infinite alternate}
+.walking .wleg-f2,.walking .wleg-b1{animation-delay:-.3s}
+@keyframes step{from{transform:scaleY(1)}to{transform:scaleY(.86) translateY(-2px)}}
+
+/* the offer wreath: dimmed in the cold room, the offer fading up as the fire catches */
+.owreath{transition:filter 1.3s ease .35s}
+.owreath.cold{filter:brightness(.42) saturate(.55)}
+.owreath .ow-offer{opacity:0;transform:scale(.86);transform-box:fill-box;transform-origin:50% 50%;
+  transition:opacity .8s ease 1.05s,transform 1s cubic-bezier(.2,1.5,.4,1) 1.05s}
+.owreath.lit .ow-offer{opacity:1;transform:none}
+.owreath .ow-halo{opacity:0;transition:opacity 1.1s ease .9s}
+.owreath.lit .ow-halo{opacity:1}
+.owreath .ow-star{opacity:.35}
+.owreath.lit .ow-star{animation:ow-twinkle 3s ease-in-out infinite both}
+/* a star rests dim and small, flares once, and settles — on its own clock */
+@keyframes ow-twinkle{
+  0%,100%{opacity:.25;transform:scale(.55) rotate(0deg)}
+  40%{opacity:.35;transform:scale(.6) rotate(0deg)}
+  55%{opacity:1;transform:scale(1.15) rotate(22deg)}
+  70%{opacity:.7;transform:scale(.9) rotate(30deg)}
+}
+.owreath .ow-star{transform-box:view-box}
+
+/* premium benefits, numbers first (Paper X4): a gold figure lane, one line each */
+.dp-panel .rows{position:absolute;left:27px;top:145px;width:358px;display:flex;flex-direction:column}
+.dp-panel .brow{display:flex;align-items:baseline;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.dp-panel .brow:last-child{border-bottom:0;padding-bottom:2px}
+.dp-panel .brow .fig{width:104px;flex:none;font-family:var(--ur);font-weight:700;font-size:24px;line-height:30px;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#FFF7C8 10%,#E2AE4E 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dp-panel .brow .tx{font-family:var(--id);font-weight:500;font-size:15px;line-height:20px;color:#fff}
+.fire .side .fl-layer-2{display:none}

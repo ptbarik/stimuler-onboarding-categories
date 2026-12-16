@@ -1,0 +1,295 @@
+/* ============================================================
+   USA onboarding · revamp
+   Same screens, same order as usa-onboarding.vercel.app.
+   Visual language borrowed from the chat onboarding
+   (stimuler-onboarding-v2.vercel.app):
+   - calm "Background for the onboarding" canvas (Paper JCG-0)
+   - progress header with a label that turns into short acknowledgements
+   v3 = form first: Sarah's desk video stays on top, questions are plain
+   headlines (no chat avatar / bubbles). Kept: progress header with short
+   acknowledgements, pips flying to the bar, pill chips for short answers,
+   indigo selection, white pill CTA, mic orb, card surfaces.
+   - one accent = indigo, CTA = white pill
+   ============================================================ */
+
+:root{
+  --b-50:#F0EFFF; --b-100:#D1CFFF; --b-200:#BBB7FF; --b-300:#9D96FF; --b-400:#8982FF;
+  --b-500:#6C63FF; --b-600:#625AE8; --b-700:#4D46B5; --b-800:#3B368C; --b-900:#2D2A6B;
+  --bg-v2:#0F0D25;
+  --bubble-fill:#1A1830;
+  --bubble-border:rgba(137,130,255,.38);
+  --surface-v2:#18162D;
+  --surface-v2b:#211F38;
+  --line-v2:rgba(255,255,255,.08);
+  --text-faint:#726D8C;
+  --text-soft:#A9A4BC;
+  --star:#FFC94D;
+  /* one accent: the old gold progress/reward tokens now speak indigo */
+  --gold-300:#BBB7FF;
+  --gold-500:#9D96FF;
+  --gold-600:#8982FF;
+  --gold-glow:rgba(137,130,255,.45);
+}
+
+/* ---------- page: the phone always fits the window ---------- */
+html,body{overflow:hidden;}
+body{background:#F4F3F8;padding:0;height:100dvh;}
+.phone{flex:none;transform-origin:center center;}
+@media (max-width:480px){
+  body{background:var(--bg-v2);}
+  .phone{width:100vw;height:100dvh;aspect-ratio:auto;}
+  .bezel{padding:0;border:none;border-radius:0;box-shadow:none;}
+  .app{border-radius:0;}
+}
+
+/* ---------- canvas: Paper frame JCG-0 ---------- */
+.app{background:var(--bg-v2);}
+.app::before{background:var(--bg-v2);}
+.app-tint{display:none;}
+.aurora{inset:46px 0 0 0;}
+.aurora i{animation:none!important;filter:none;background:none;}
+.aurora i:nth-child(n+3){display:none;}
+.aurora i:nth-child(1),.aurora i:nth-child(2){left:50%;top:50%;right:auto;bottom:auto;border-radius:50%;transform-origin:0 0;}
+.aurora i:nth-child(1){width:339px;height:812px;background:#8982FF;opacity:.16;filter:blur(100px);
+  translate:calc(-50% - 214.5px) calc(-50% + 700px);rotate:-105.39deg;}
+.aurora i:nth-child(2){width:193px;height:432px;background:#3B368C;opacity:.22;filter:blur(65px);
+  translate:calc(-50% + 246.6px) calc(-50% - 265.6px);rotate:27.04deg;}
+.app.quiet-bg .aurora{opacity:1;}
+.fs{background:none;}
+
+/* ---------- screen transitions (chat: soft rise, no zoom) ---------- */
+.screen{transform:translateY(10px) scale(.995);}
+.screen.is-active{transform:none;}
+.screen.is-past{transform:translateY(-6px);transition-duration:.3s;}
+
+/* ---------- progress header ---------- */
+.pblock{flex:none;display:flex;flex-direction:column;gap:9px;margin:0 0 22px;transition:padding .3s var(--ease-out);}
+.plabel{font-family:var(--font-body);font-weight:500;font-size:13.5px;line-height:18px;min-height:18px;color:var(--b-300);}
+.plabel.swap{animation:label-swap .5s var(--ease-out);}
+.plabel.ack{color:#C9C5FF;font-weight:600;}
+@keyframes label-swap{0%{opacity:0;transform:translateY(5px);}100%{opacity:1;transform:none;}}
+.prow{display:flex;align-items:center;gap:8px;}
+.fs .pblock .fprog{flex:1;margin:0;height:10px;border-radius:999px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;}
+.fs .pblock .fprog i{min-width:12px;border-radius:999px;background:linear-gradient(90deg,#D6891C,#FFC96E);
+  box-shadow:0 0 12px rgba(240,163,47,.4);transition:width .9s var(--ease-out);}
+.pflag{width:22px;height:22px;border-radius:50%;background:#26243C;color:#8A85B8;display:flex;align-items:center;justify-content:center;flex:none;transition:background .4s,color .4s,box-shadow .4s;}
+.pflag svg{width:12px;height:12px;}
+.pflag.on{background:#F0A32F;color:#241500;box-shadow:0 0 0 4px rgba(240,163,47,.2);}
+.fs.is-active .pblock{animation:fade-up .45s var(--ease-out) both;}
+.fs.is-active .pblock .fprog{animation:none;}
+/* ---------- shared motion ---------- */
+@keyframes msg-in{0%{opacity:0;transform:translateY(16px) scale(.97);}70%{opacity:1;transform:translateY(-2px) scale(1.005);}100%{opacity:1;transform:none;}}
+@keyframes fade-up{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false;}
+.speaking .bub-main::before,.so-row.speaking .so-bubble::before,.saybub.speaking::before,.hello-bubble.shine::before{
+  content:"";position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from var(--ang),transparent 0 58%,rgba(157,150,255,.7) 80%,#fff 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;animation:border-sweep 2s linear infinite;}
+@keyframes border-sweep{to{--ang:360deg;}}
+.speaking .bub-main,.so-row.speaking .so-bubble,.saybub.speaking,.hello-bubble.shine{
+  background:linear-gradient(105deg,transparent 32%,rgba(157,150,255,.12) 46%,rgba(187,183,255,.18) 52%,transparent 68%) no-repeat 0 0/230% 100%,var(--bubble-fill);
+  animation:fill-shimmer 1.7s linear infinite,bubble-pulse 2s ease-in-out infinite;}
+@keyframes fill-shimmer{from{background-position:190% 0,0 0;}to{background-position:-90% 0,0 0;}}
+@keyframes bubble-pulse{0%,100%{box-shadow:0 0 0 rgba(157,150,255,0);}50%{box-shadow:0 0 26px rgba(157,150,255,.18);}}
+
+/* staged entrance: question, then answers one by one */
+@keyframes chip-in{from{opacity:0;transform:translateY(8px) scale(.96);}to{opacity:1;transform:none;}}
+.fs.qa.is-active .opts>*,.fs.qa.is-active .chips>*{animation:chip-in .4s var(--ease-out) backwards;}
+.fs.qa.is-active .opts>*:nth-child(1){animation-delay:0.30s}
+.fs.qa.is-active .opts>*:nth-child(2){animation-delay:0.34s}
+.fs.qa.is-active .opts>*:nth-child(3){animation-delay:0.38s}
+.fs.qa.is-active .opts>*:nth-child(4){animation-delay:0.42s}
+.fs.qa.is-active .opts>*:nth-child(5){animation-delay:0.46s}
+.fs.qa.is-active .opts>*:nth-child(6){animation-delay:0.50s}
+.fs.qa.is-active .opts>*:nth-child(7){animation-delay:0.54s}
+.fs.qa.is-active .opts>*:nth-child(8){animation-delay:0.58s}
+.fs.qa.is-active .opts>*:nth-child(9){animation-delay:0.62s}
+.fs.qa.is-active .opts>*:nth-child(10){animation-delay:0.66s}
+.fs.qa.is-active .opts>*:nth-child(11){animation-delay:0.70s}
+.fs.qa.is-active .opts>*:nth-child(12){animation-delay:0.74s}
+.fs.qa.is-active .fq{animation:fade-up .5s var(--ease-out) .08s backwards;}
+.fs.qa.is-active .fsub{animation:fade-up .5s var(--ease-out) .16s backwards;}
+.fs.qa.is-active .field,.fs.qa.is-active .phone-row,.fs.qa.is-active .wa-chip,.fs.qa.is-active .ab-card,
+.fs.qa.is-active .ctx-visual,.fs.qa.is-active .ios-wrap,.fs.qa.is-active .rc,.fs.qa.is-active .rn,.fs.qa.is-active .sticker{animation:msg-in .5s var(--ease-out) .26s backwards;}
+.fs.qa.is-active .rn{animation-delay:.4s;}
+.fs.qa.is-active .fcta{animation:fade-up .5s var(--ease-out) .45s backwards;}
+.fs.qa.is-active .ab-block{animation:none;}
+/* hold everything while Sarah's hello plays on the first question */
+.fs.hold .opts>*,.fs.hold .fcta,.fs.hold .pblock{animation-play-state:paused!important;}
+.fs.hold .pblock{opacity:0;}
+
+/* ---------- answers ---------- */
+.fs.qa .opts{margin-top:20px;align-items:stretch;padding:2px 0 10px;gap:10px;}
+.fs.qa .opt{width:100%;min-height:54px;padding:12px 16px;gap:12px;border-radius:16px;
+  background:var(--surface-v2b);border:1px solid rgba(255,255,255,.09);backdrop-filter:none;-webkit-backdrop-filter:none;
+  transition:background .18s var(--ease-out),border-color .18s var(--ease-out),transform .18s var(--ease-out),opacity .3s var(--ease-out);}
+.fs.qa .opt:hover{background:#2A2845;border-color:rgba(157,150,255,.35);}
+.fs.qa .opt:active{transform:scale(.97);}
+.fs.qa .opt .t-option{font-family:var(--font-display);font-size:16px;font-weight:500;color:#EDEBF5;white-space:normal;line-height:1.3;}
+.fs.qa .opt .qic svg{color:#BDB9D6;width:20px;height:20px;}
+.fs.qa .opt .opt-check{border-color:rgba(255,255,255,.22);}
+.fs.qa .opt.is-selected{background:var(--b-500);border-color:var(--b-300);box-shadow:0 10px 26px -12px rgba(108,99,255,.7);animation:pfPop .35s var(--ease-out)!important;}
+.fs.qa .opt.is-selected .t-option{color:#fff;}
+.fs.qa .opt.is-selected .qic svg{color:#fff;}
+.fs.qa .opt.is-selected .opt-check{background:#fff;border-color:#fff;color:var(--b-500);}
+.fs.qa .opt.is-selected .lv-badge{color:#fff;}
+.lv-badge{color:var(--b-300);}
+@keyframes pfPop{0%{transform:scale(1);}45%{transform:scale(1.04);}100%{transform:scale(1);}}
+
+/* ---------- one pill, everywhere (Paper VP1-0) ----------
+   Every answer is a full-width pill, one per row, like "See more languages":
+   54px tall, fully round, 16px label, a light glass fill with a clear edge so it
+   lifts off the indigo canvas; the pick turns solid indigo. Lists taller than the
+   screen scroll under a soft fade. Age/gender and daily minutes keep a compact
+   grid of the same pills so the screen still fits. */
+:root{--pill-bg:rgba(255,255,255,.10);--pill-line:rgba(255,255,255,.20);--pill-hover:rgba(255,255,255,.15);}
+.fs.qa .opts.pillgrid{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;}
+.fs.qa .mins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px;}
+.fs.qa .opts.pillgrid .opt,.fs.qa .mins .opt,.chip2{
+  width:auto;min-width:0;min-height:54px;margin:0;padding:8px 16px 8px 18px;gap:12px;border-radius:999px;
+  justify-content:flex-start;text-align:left;
+  background:var(--pill-bg);border:1px solid var(--pill-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+  font-family:var(--font-display);font-size:16px;font-weight:500;line-height:20px;color:#fff;}
+.fs.qa .opts.pillgrid .opt.wide{grid-column:1/-1;}
+.fs.qa .opts.pillgrid .opt .t-option,.fs.qa .mins .opt .t-option{flex:1;min-width:0;width:auto;font-size:16px;line-height:20px;color:#fff;white-space:normal;text-wrap:balance;}
+.fs.qa .opts.pillgrid .opt .opt-check{display:none;}
+.fs.qa .opts.pillgrid .qic{width:20px;height:20px;}
+.fs.qa .opts.pillgrid .qic svg{width:19px;height:19px;}
+.fs.qa .opts.pillgrid .flag{font-size:19px;width:auto;}
+.fs.qa .opts.pillgrid .lv-badge{flex:none;min-width:26px;font-weight:700;}
+.fs.qa .mins{margin-top:16px;}
+.fs.qa .opts.pillgrid .opt:hover,.fs.qa .mins .opt:hover,.chip2:hover{background:var(--pill-hover);border-color:rgba(255,255,255,.28);}
+.fs.qa .opts.pillgrid .opt.is-selected,.fs.qa .mins .opt.is-selected{background:var(--b-500);border-color:var(--b-300);box-shadow:0 10px 26px -12px rgba(108,99,255,.7);}
+.fs.qa .opts.pillgrid .opt.is-selected .t-option,.fs.qa .mins .opt.is-selected .t-option{color:#fff;}
+/* long lists: a soft fade says there is more below */
+.fs.qa .opts.pillgrid.more{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(180deg,#000 calc(100% - 46px),transparent);}
+
+/* after a pick: the others step back, the answer becomes your reply */
+.fs.qa.answered .opts .opt:not(.is-selected){opacity:.3;pointer-events:none;}
+.reply{display:flex;justify-content:flex-end;margin-top:14px;flex:none;}
+.reply .rchip{display:inline-flex;align-items:center;gap:8px;max-width:300px;padding:10px 16px;border-radius:16px;border-top-right-radius:6px;
+  background:var(--b-500);border:1px solid var(--b-300);font-family:var(--font-display);font-weight:500;font-size:16px;line-height:22px;color:#fff;
+  animation:reply-in .45s var(--ease-spring) both;box-shadow:0 12px 28px -14px rgba(108,99,255,.8);}
+.reply .rchip svg{width:17px;height:17px;color:#fff;}
+.reply .rchip .flag{font-size:17px;}
+@keyframes reply-in{0%{opacity:0;transform:translateY(22px) scale(.9);}70%{opacity:1;transform:translateY(-2px) scale(1.01);}100%{opacity:1;transform:none;}}
+.pip{position:absolute;left:0;top:0;z-index:80;width:7px;height:7px;border-radius:50%;background:#FFC96E;box-shadow:0 0 10px #F0A32F;pointer-events:none;}
+
+/* ---------- inputs (name, phone): the same pill surface as the answers ---------- */
+.fs.qa .field,.fs .field{min-height:54px;padding:0 22px;border-radius:999px;background:var(--pill-bg);border:1px solid var(--pill-line);backdrop-filter:none;-webkit-backdrop-filter:none;
+  font-family:var(--font-display);font-weight:500;font-size:16.5px;color:#fff;caret-color:var(--b-300);}
+.fs .field:focus{border-color:var(--b-300);box-shadow:0 0 0 4px rgba(108,99,255,.18);}
+.fs .field::placeholder{color:rgba(255,255,255,.45);font-weight:400;}
+.fs.qa .field,.fs.qa .phone-row{margin-top:20px;}
+.fs.qa .phone-row .field{margin:0;width:auto;min-width:0;}
+.cc{min-height:54px;border-radius:999px;background:var(--pill-bg);border:1px solid var(--pill-line);backdrop-filter:none;-webkit-backdrop-filter:none;font-family:var(--font-display);font-weight:600;color:#fff;}
+
+
+/* ---------- age + gender: same pills, on the canvas like every other answer ---------- */
+.ab-card{margin:20px 0 0;display:flex;flex-direction:column;gap:18px;}
+.ab-card .ab-block{margin:0;}
+.ab-card .ab-lab{font-family:var(--font-display);font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;color:var(--text-soft);margin-bottom:10px;}
+.ab-card .ab-row{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.ab-card #abAge{grid-template-columns:repeat(3,minmax(0,1fr));}
+.chip2.on{background:var(--b-500);border-color:var(--b-300);color:#fff;box-shadow:0 10px 26px -12px rgba(108,99,255,.7);animation:pfPop .3s var(--ease-out);}
+
+/* ---------- CTA: white pill, same everywhere ---------- */
+.btn{background:#fff;color:#14121A;box-shadow:0 10px 30px rgba(255,255,255,.08);min-height:54px;font-size:17px;}
+.btn:active{background:#ECEAF6;}
+.btn:disabled{opacity:1;background:rgba(255,255,255,.08);color:rgba(255,255,255,.4);box-shadow:none;}
+.fs .skip,.skip{font-family:var(--font-display);color:var(--text-faint);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(114,109,140,.5);}
+
+/* ---------- eyebrows, progress, misc tokens ---------- */
+.eyebrow,.t-eyebrow,.plan-eyebrow,.pj-eyebrow{color:#8F8AB3!important;}
+/* progress bars keep the original gold (usa-onboarding.vercel.app) */
+.progress i{background:linear-gradient(90deg,#D6891C,#FFC96E);box-shadow:0 0 10px rgba(240,163,47,.32);}
+#ack .w-stars,.pp-stars,.t-stars,.ldt-stars{color:var(--star)!important;}
+
+/* ---------- Sarah on context screens: a chat message ---------- */
+
+/* cards get the chat-card surface */
+.out-card,.prog-card,.lvl-card,.rc,.commit-graph,.pcard,.ldt-card,.letter-x{
+  background:rgba(24,22,45,.92)!important;border:1px solid var(--line-v2)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 20px 40px -20px rgba(0,0,0,.6)!important;}
+.rc{border-radius:22px;}
+.rc-lab{color:#8F8AB3;}
+.rc-chips span{background:var(--surface-v2b);border:1px solid rgba(255,255,255,.09);}
+
+.rn{padding-top:16px;}
+
+/* stickers (chat) */
+.sticker{position:relative;align-self:flex-start;margin:6px 0 0 44px;width:108px;flex:none;}
+.sticker img{width:100%;display:block;position:relative;z-index:1;}
+.sticker::before{content:"";position:absolute;inset:-20% -30%;border-radius:50%;background:radial-gradient(circle,rgba(108,99,255,.16),transparent 70%);}
+.spark{position:absolute;z-index:2;color:var(--b-200);opacity:0;animation:twinkle 2.6s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(108,99,255,.6));pointer-events:none;}
+.spark svg{width:100%;height:100%;display:block;}
+.spark.s1{width:15px;height:15px;left:-8px;top:18%;}
+.spark.s2{width:10px;height:10px;left:104%;top:8%;animation-delay:.5s;}
+.spark.s3{width:12px;height:12px;left:98%;top:52%;animation-delay:1s;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.35) rotate(-18deg);}22%{opacity:1;transform:scale(1);}46%{opacity:.35;transform:scale(.7) rotate(10deg);}}
+@keyframes sticker-in{from{opacity:0;transform:scale(.8) translateY(10px);}to{opacity:1;transform:none;}}
+.fs.qa.is-active .sticker{animation:sticker-in .6s var(--ease-spring) .85s backwards;}
+#ackname .an-in{position:relative;}
+#ackname .spark.s1{left:16%;top:16%;width:18px;height:18px;}
+#ackname .spark.s2{left:80%;top:10%;width:12px;height:12px;}
+#ackname .spark.s3{left:84%;top:44%;width:14px;height:14px;}
+#ackname h2 em{color:var(--b-300);}
+
+/* ---------- hello: Sarah waves, then becomes the avatar ---------- */
+.hello{position:absolute;inset:46px 0 0;z-index:30;pointer-events:none;}
+.hello::before{content:"";position:absolute;left:50%;top:44%;width:420px;height:420px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(108,99,255,.22),rgba(108,99,255,.06) 45%,transparent 70%);transition:opacity .6s;}
+.hello.morphing::before{opacity:0;}
+.hello-sarah{position:absolute;left:182px;top:196px;width:150px;height:406px;overflow:hidden;animation:sarah-in .9s var(--ease-spring) both;}
+.hello-sarah img{width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block;}
+@keyframes sarah-in{from{opacity:0;transform:translateY(30px) scale(.94);}to{opacity:1;transform:none;}}
+.hello-bubble{position:absolute;left:44px;top:212px;padding:11px 16px;border-radius:18px;border-bottom-right-radius:6px;background:var(--bubble-fill);border:1px solid var(--bubble-border);
+  white-space:nowrap;animation:hb-in .6s .55s var(--ease-spring) both;overflow:hidden;}
+.hello-bubble p{font-family:var(--font-display);font-weight:500;font-size:17px;line-height:22px;color:#fff;}
+@keyframes hb-in{from{opacity:0;transform:translate(14px,10px) scale(.85);}to{opacity:1;transform:none;}}
+
+/* ---------- first practice: chat bubble, orb mic ---------- */
+.coach .av-img{border:1px solid rgba(155,161,231,.5);background:#1B1D3B;width:36px;height:36px;}
+.saybub{position:relative;background:var(--bubble-fill);border:1px solid var(--bubble-border);border-radius:22px;border-top-left-radius:8px;padding:14px 17px;}
+.say-q{font-size:18px;}
+.fs.is-active .saybub{animation:msg-in .5s var(--ease-out) .25s backwards;}
+.micbtn{position:relative;isolation:isolate;width:76px;height:76px;
+  background:radial-gradient(circle at 50% 30%,#B09CFF 0%,#8B71FF 30%,#6A4FF0 66%,#4A2EE0 100%);
+  box-shadow:0 14px 38px rgba(108,99,255,.55),inset 0 -3px 9px rgba(45,42,107,.45),inset 0 2px 5px rgba(255,255,255,.2);}
+.micbtn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:rgba(124,92,255,.45);z-index:-1;animation:orb-pulse 2.4s ease-out infinite;}
+.micbtn--sm{width:62px;height:62px;}
+@keyframes orb-pulse{0%{transform:scale(1);opacity:.55;}100%{transform:scale(1.8);opacity:0;}}
+.tip-bub{background:#25233B;border:1px solid rgba(255,255,255,.1);color:var(--text-mid);font-family:var(--font-display);font-weight:500;font-size:13.5px;padding:8px 15px;border-radius:999px;
+  animation:tip-float2 2.4s ease-in-out infinite;}
+.tip-bub::after{background:#25233B;border-right:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);}
+@keyframes tip-float2{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-4px);}}
+.hint-bulb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#E6E3F7;}
+.pill-rec{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1.5px solid rgba(124,92,255,.6);box-shadow:0 12px 36px rgba(108,99,255,.25);}
+.pr-ok{background:var(--b-500);box-shadow:0 4px 14px rgba(108,99,255,.45);}
+.pr-wave i{background:var(--b-400);opacity:1;}
+.scaf-card.readmode,.scaf-card{background:linear-gradient(180deg,rgba(108,99,255,.10),rgba(108,99,255,.03));border:1px solid rgba(157,150,255,.24);
+  box-shadow:inset 0 0 60px rgba(108,99,255,.12),inset 0 1px 0 rgba(255,255,255,.06);border-radius:22px;}
+.scaf-card .seg.read-done p{color:var(--b-200);}
+.scaf-card .seg.readnow p{color:#fff;text-shadow:0 0 14px rgba(157,150,255,.6);}
+.scaf-progress i{background:linear-gradient(90deg,var(--b-500),var(--b-300));box-shadow:0 0 12px rgba(137,130,255,.45);}
+/* words that need work: subtle yellow, word centred in its box */
+.hs-passage .hlw,#hintscore.pron-flat .hs-passage .hlw{color:#F3D27A;background:rgba(255,201,77,.13);border-radius:8px;padding:1px 7px;display:inline-block;text-align:center;line-height:1.35;}
+.hs-passage .hlw.ok{color:#63E39B;background:rgba(50,225,141,.14);}
+.pron-card{background:rgba(24,22,45,.92);border:1px solid var(--line-v2);border-radius:22px;}
+
+/* testimonials (loader) borrow the chat review card */
+.ldt-card{border-radius:20px!important;background:linear-gradient(180deg,rgba(108,99,255,.12),rgba(255,255,255,.02) 60%)!important;border:1px solid rgba(255,255,255,.1)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 26px 46px -26px rgba(157,150,255,.28)!important;}
+
+@media (prefers-reduced-motion:reduce){
+  .pip{display:none;}
+}
+
+/* plan trajectory: the goal pill and tick speak indigo too */
+.tr-pill.p2{color:#fff;background:linear-gradient(90deg,var(--b-500),var(--b-300));box-shadow:0 8px 20px -8px rgba(108,99,255,.7);}
+.tr-d2{fill:var(--b-300);}
+.tr-tick{stroke:#fff;}
+
+/* long lists (level, goal) stay on one screen under Sarah */

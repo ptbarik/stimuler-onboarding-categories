@@ -1,0 +1,51 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; flex-shrink: 0">
+  <defs><radialGradient id="_15IA-0__kxo9330" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8B80FF" stop-opacity="0.48"/><stop offset="0.55" stop-color="#8B80FF" stop-opacity="0.168"/><stop offset="1" stop-color="#8B80FF" stop-opacity="0"/></radialGradient></defs>
+  <defs><clipPath id="_15IA-0__kxo9331"><rect x="-999" y="-999" width="1119" height="2999"/></clipPath><clipPath id="_15IA-0__kxo9332"><rect x="120" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <defs><clipPath id="_15IA-0__kxo9333"><rect x="-999" y="-999" width="1119" height="2999"/></clipPath><clipPath id="_15IA-0__kxo9334"><rect x="120" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <defs><clipPath id="_15IA-0__kxo9335"><path d="M120 54C94 54 82 76 82 104V138L68 160H172L158 138V104C158 76 146 54 120 54Z"/></clipPath></defs>
+  <defs><clipPath id="_15IA-0__kxo9336"><rect x="-999" y="-999" width="1119" height="2999"/></clipPath><clipPath id="_15IA-0__kxo9337"><rect x="120" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <defs><clipPath id="_15IA-0__kxo9338"><rect x="-999" y="-999" width="1119" height="2999"/></clipPath><clipPath id="_15IA-0__kxo9339"><rect x="120" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <circle cx="120" cy="128" r="112" fill="url(#_15IA-0__kxo9330)" />
+  <g transform="rotate(-10 120 50)">
+    <g clip-path="url(#_15IA-0__kxo9331)">
+      <rect x="113" y="38" width="14" height="20" rx="7" fill="#FFF5CA" />
+    </g>
+    <g clip-path="url(#_15IA-0__kxo9332)">
+      <rect x="113" y="38" width="14" height="20" rx="7" fill="#F6E7AE" />
+    </g>
+    <g clip-path="url(#_15IA-0__kxo9333)">
+      <circle cx="120" cy="174" r="13" fill="#FFF5CA" />
+    </g>
+    <g clip-path="url(#_15IA-0__kxo9334)">
+      <circle cx="120" cy="174" r="13" fill="#F6E7AE" />
+    </g>
+    <g clip-path="url(#_15IA-0__kxo9335)">
+      <g clip-path="url(#_15IA-0__kxo9336)">
+        <rect x="60" y="40" width="120" height="130" fill="#5B4FE0" />
+      </g>
+      <g clip-path="url(#_15IA-0__kxo9337)">
+        <rect x="60" y="40" width="120" height="130" fill="#4B40CC" />
+      </g>
+      <rect x="94" y="74" width="8" height="54" rx="4" fill="#FFFFFF" style="opacity: 0.3" />
+      <path d="M120 150L82.0 104.0L100.0 64.0Z" fill="#FFFFFF" style="opacity: 0.075" />
+      <path d="M120 150L100.0 64.0L140.0 64.0Z" fill="#FFFFFF" style="opacity: 0.057" />
+      <path d="M120 150L140.0 64.0L158.0 104.0Z" fill="#FFFFFF" style="opacity: 0.029" />
+      <path d="M120 150L158.0 104.0L82.0 104.0Z" fill="#FFFFFF" style="opacity: 0.057" />
+    </g>
+    <g clip-path="url(#_15IA-0__kxo9338)">
+      <rect x="62" y="156" width="116" height="14" rx="7" fill="#5B4FE0" />
+    </g>
+    <g clip-path="url(#_15IA-0__kxo9339)">
+      <rect x="62" y="156" width="116" height="14" rx="7" fill="#3B2FA8" />
+    </g>
+    <rect x="64" y="154" width="112" height="5" rx="2.5" fill="#8B80FF" />
+  </g>
+  <path d="M50 88Q42 104 50 120" fill="none" stroke="#FFF5CA" stroke-width="6" stroke-linecap="round" style="opacity: 0.8" />
+  <path d="M188 104Q198 120 190 136" fill="none" stroke="#F6E7AE" stroke-width="6" stroke-linecap="round" style="opacity: 0.8" />
+  <path d="M40 50.0 Q37.44 55.44 32.0 58 Q37.44 60.56 40 66.0Z" fill="#FFFFFF" />
+  <path d="M40 50.0 Q42.56 55.44 48.0 58 Q42.56 60.56 40 66.0Z" fill="#D9D4FF" />
+  <path d="M206 162.0 Q204.08 166.08 200.0 168 Q204.08 169.92 206 174.0Z" fill="#FFFFFF" />
+  <path d="M206 162.0 Q207.92 166.08 212.0 168 Q207.92 169.92 206 174.0Z" fill="#D9D4FF" />
+  <path d="M196 58.0 Q194.72 60.72 192.0 62 Q194.72 63.28 196 66.0Z" fill="#FFFFFF" />
+  <path d="M196 58.0 Q197.28 60.72 200.0 62 Q197.28 63.28 196 66.0Z" fill="#D9D4FF" />
+</svg>

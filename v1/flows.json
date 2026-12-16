@@ -1,0 +1,1839 @@
+{
+"cats": {
+"1": [
+"Streak",
+"Resolutions fade. Streaks stay. Start yours today.",
+"#6C63FF"
+],
+"2": [
+"Investment",
+"The best investment you make in 2027 is you.",
+"#2E9E6B"
+],
+"3": [
+"This is the year · Jobs",
+"2027 is the year you make your move.",
+"#E0662D"
+],
+"4": [
+"This is the year · Study abroad",
+"2027 is the year you go abroad to study.",
+"#1FA0BE"
+],
+"5": [
+"Fluent state · Level ladder",
+"Get to your fluent state. Climb to your next level in 2027.",
+"#D69A2D"
+]
+},
+"flows": {
+"1": [
+{
+"k": "splash",
+"label": "Splash",
+"stage": "Entry",
+"shared": true,
+"short": "Splash",
+"intro": "splash"
+},
+{
+"k": "signup",
+"label": "Sign up",
+"stage": "Entry",
+"shared": true,
+"short": "Sign up",
+"intro": "signup"
+},
+{
+"k": "S1",
+"img": "screens/1_S1.webp",
+"label": "Story 1 · Real learners",
+"stage": "Opening story",
+"shared": false,
+"short": "Real learners",
+"story": 1
+},
+{
+"k": "S2",
+"img": "screens/1_S2.webp",
+"label": "Story 2 · Out loud",
+"stage": "Opening story",
+"shared": false,
+"short": "Out loud",
+"story": 2
+},
+{
+"k": "S3",
+"img": "screens/1_S3.webp",
+"label": "Story 3 · On the go",
+"stage": "Opening story",
+"shared": false,
+"short": "On the go",
+"story": 3
+},
+{
+"k": "S4",
+"img": "screens/1_S4.webp",
+"label": "Story 4 · What to fix",
+"stage": "Opening story",
+"shared": false,
+"short": "What to fix",
+"story": 4
+},
+{
+"k": "01a",
+"label": "Opening → ending statement",
+"stage": "Value prop",
+"shared": false,
+"short": "Opening",
+"beats": {
+"a": [
+"Most resolutions",
+"fade by mid-January."
+],
+"b": [
+"A streak stays.",
+"Let’s start yours."
+]
+},
+"nextImg": "screens/0_02.webp"
+},
+{
+"k": "02",
+"q": "q5",
+"short": "Language",
+"label": "Language",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "03",
+"q": "ack",
+"short": "Social proof",
+"label": "Social proof",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "04",
+"q": "q6",
+"short": "App language",
+"label": "App language",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "05",
+"q": "q2",
+"short": "Name",
+"label": "Name",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "06",
+"q": "ackname",
+"short": "Meet Sarah",
+"label": "Meet Sarah",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "07",
+"q": "qphone",
+"short": "Phone",
+"label": "Phone",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "08",
+"q": "q1",
+"short": "Source",
+"label": "Source",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "09",
+"q": "q3",
+"short": "About you",
+"label": "About you",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R1",
+"q": "r1",
+"short": "Re-affirm 1",
+"label": "Re-affirm 1",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "10",
+"q": "qgoal",
+"short": "Goal",
+"label": "Goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "11",
+"q": "ctxout",
+"short": "Outcome",
+"label": "Outcome",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "12",
+"q": "qocc",
+"short": "Situation",
+"label": "Situation",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "17",
+"q": "qjtbd",
+"short": "JTBD",
+"label": "JTBD",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "18",
+"q": "ctxba",
+"short": "Before/After",
+"label": "Before/After",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "19",
+"q": "qskill",
+"short": "Skill",
+"label": "Skill",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "20",
+"q": "ctxfeat",
+"short": "Skill beat",
+"label": "Skill beat",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "21",
+"q": "qlevel",
+"short": "Level",
+"label": "Level",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "22",
+"q": "ctxsci",
+"short": "Science",
+"label": "Science",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "23",
+"q": "qtime",
+"short": "Progress when",
+"label": "Progress when",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R2",
+"q": "r2",
+"short": "Re-affirm 2",
+"label": "Re-affirm 2",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "24",
+"q": "qdaily",
+"short": "Daily goal",
+"label": "Daily goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "25",
+"q": "qnotif",
+"short": "Notify ask",
+"label": "Notify ask",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "26",
+"q": "qsummary",
+"short": "Summary",
+"label": "Summary",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "R3",
+"q": "r3",
+"short": "Re-affirm 3",
+"label": "Re-affirm 3",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "27",
+"q": "act",
+"short": "Speak task",
+"label": "Speak task",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27a",
+"q": "listen",
+"short": "Listening",
+"label": "Listening",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27b",
+"q": "analysing",
+"short": "Analysing",
+"label": "Analysing",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28c",
+"q": "score",
+"short": "Score",
+"label": "Score",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28",
+"q": "acthint",
+"short": "Hint flow",
+"label": "Hint flow",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28g",
+"q": "hintscore",
+"short": "Hint results",
+"label": "Hint results",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "32",
+"q": "loader",
+"short": "Loader",
+"label": "Loader",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "33",
+"q": "plan",
+"short": "Plan",
+"label": "Plan",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "34",
+"q": "letter",
+"short": "Promise",
+"label": "Promise",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "PAY",
+"pay": "p1",
+"short": "Paywall",
+"label": "Paywall",
+"stage": "Paywall"
+},
+{
+"k": "PAYMID",
+"pay": "mid",
+"short": "Fireplace",
+"label": "Paywall · fireplace",
+"stage": "Paywall"
+},
+{
+"k": "PAYOFFER",
+"pay": "offer",
+"short": "Offer",
+"label": "Paywall · 50% offer",
+"stage": "Paywall"
+}
+],
+"2": [
+{
+"k": "splash",
+"label": "Splash",
+"stage": "Entry",
+"shared": true,
+"short": "Splash",
+"intro": "splash"
+},
+{
+"k": "signup",
+"label": "Sign up",
+"stage": "Entry",
+"shared": true,
+"short": "Sign up",
+"intro": "signup"
+},
+{
+"k": "S1",
+"img": "screens/2_S1.webp",
+"label": "Story 1 · Real learners",
+"stage": "Opening story",
+"shared": false,
+"short": "Real learners",
+"story": 1
+},
+{
+"k": "S2",
+"img": "screens/2_S2.webp",
+"label": "Story 2 · Out loud",
+"stage": "Opening story",
+"shared": false,
+"short": "Out loud",
+"story": 2
+},
+{
+"k": "S3",
+"img": "screens/2_S3.webp",
+"label": "Story 3 · On the go",
+"stage": "Opening story",
+"shared": false,
+"short": "On the go",
+"story": 3
+},
+{
+"k": "S4",
+"img": "screens/2_S4.webp",
+"label": "Story 4 · What to fix",
+"stage": "Opening story",
+"shared": false,
+"short": "What to fix",
+"story": 4
+},
+{
+"k": "01a",
+"label": "Opening → ending statement",
+"stage": "Value prop",
+"shared": false,
+"short": "Opening",
+"beats": {
+"a": [
+"The best investment of 2027",
+"is not a stock."
+],
+"b": [
+"It is your English.",
+"Let’s plan your return."
+]
+},
+"nextImg": "screens/0_02.webp"
+},
+{
+"k": "02",
+"q": "q5",
+"short": "Language",
+"label": "Language",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "03",
+"q": "ack",
+"short": "Social proof",
+"label": "Social proof",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "04",
+"q": "q6",
+"short": "App language",
+"label": "App language",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "05",
+"q": "q2",
+"short": "Name",
+"label": "Name",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "06",
+"q": "ackname",
+"short": "Meet Sarah",
+"label": "Meet Sarah",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "07",
+"q": "qphone",
+"short": "Phone",
+"label": "Phone",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "08",
+"q": "q1",
+"short": "Source",
+"label": "Source",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "09",
+"q": "q3",
+"short": "About you",
+"label": "About you",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R1",
+"q": "r1",
+"short": "Re-affirm 1",
+"label": "Re-affirm 1",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "10",
+"q": "qgoal",
+"short": "Goal",
+"label": "Goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "11",
+"q": "ctxout",
+"short": "Outcome",
+"label": "Outcome",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "12",
+"q": "qocc",
+"short": "Situation",
+"label": "Situation",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "17",
+"q": "qjtbd",
+"short": "JTBD",
+"label": "JTBD",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "18",
+"q": "ctxba",
+"short": "Before/After",
+"label": "Before/After",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "19",
+"q": "qskill",
+"short": "Skill",
+"label": "Skill",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "20",
+"q": "ctxfeat",
+"short": "Skill beat",
+"label": "Skill beat",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "21",
+"q": "qlevel",
+"short": "Level",
+"label": "Level",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "22",
+"q": "ctxsci",
+"short": "Science",
+"label": "Science",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "23",
+"q": "qtime",
+"short": "Progress when",
+"label": "Progress when",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R2",
+"q": "r2",
+"short": "Re-affirm 2",
+"label": "Re-affirm 2",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "24",
+"q": "qdaily",
+"short": "Daily goal",
+"label": "Daily goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "25",
+"q": "qnotif",
+"short": "Notify ask",
+"label": "Notify ask",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "26",
+"q": "qsummary",
+"short": "Summary",
+"label": "Summary",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "R3",
+"q": "r3",
+"short": "Re-affirm 3",
+"label": "Re-affirm 3",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "27",
+"q": "act",
+"short": "Speak task",
+"label": "Speak task",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27a",
+"q": "listen",
+"short": "Listening",
+"label": "Listening",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27b",
+"q": "analysing",
+"short": "Analysing",
+"label": "Analysing",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28c",
+"q": "score",
+"short": "Score",
+"label": "Score",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28",
+"q": "acthint",
+"short": "Hint flow",
+"label": "Hint flow",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28g",
+"q": "hintscore",
+"short": "Hint results",
+"label": "Hint results",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "32",
+"q": "loader",
+"short": "Loader",
+"label": "Loader",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "33",
+"q": "plan",
+"short": "Plan",
+"label": "Plan",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "34",
+"q": "letter",
+"short": "Promise",
+"label": "Promise",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "PAY",
+"pay": "p1",
+"short": "Paywall",
+"label": "Paywall",
+"stage": "Paywall"
+},
+{
+"k": "PAYMID",
+"pay": "mid",
+"short": "Fireplace",
+"label": "Paywall · fireplace",
+"stage": "Paywall"
+},
+{
+"k": "PAYOFFER",
+"pay": "offer",
+"short": "Offer",
+"label": "Paywall · 50% offer",
+"stage": "Paywall"
+}
+],
+"3": [
+{
+"k": "splash",
+"label": "Splash",
+"stage": "Entry",
+"shared": true,
+"short": "Splash",
+"intro": "splash"
+},
+{
+"k": "signup",
+"label": "Sign up",
+"stage": "Entry",
+"shared": true,
+"short": "Sign up",
+"intro": "signup"
+},
+{
+"k": "S1",
+"img": "screens/3_S1.webp",
+"label": "Story 1 · Real learners",
+"stage": "Opening story",
+"shared": false,
+"short": "Real learners",
+"story": 1
+},
+{
+"k": "S2",
+"img": "screens/3_S2.webp",
+"label": "Story 2 · Out loud",
+"stage": "Opening story",
+"shared": false,
+"short": "Out loud",
+"story": 2
+},
+{
+"k": "S3",
+"img": "screens/3_S3.webp",
+"label": "Story 3 · On the go",
+"stage": "Opening story",
+"shared": false,
+"short": "On the go",
+"story": 3
+},
+{
+"k": "S4",
+"img": "screens/3_S4.webp",
+"label": "Story 4 · What to fix",
+"stage": "Opening story",
+"shared": false,
+"short": "What to fix",
+"story": 4
+},
+{
+"k": "01a",
+"label": "Opening → ending statement",
+"stage": "Value prop",
+"shared": false,
+"short": "Opening",
+"beats": {
+"a": [
+"AI is changing",
+"who gets ahead."
+],
+"b": [
+"Make 2027 your move.",
+"Let’s get you ready."
+]
+},
+"nextImg": "screens/0_02.webp"
+},
+{
+"k": "02",
+"q": "q5",
+"short": "Language",
+"label": "Language",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "03",
+"q": "ack",
+"short": "Social proof",
+"label": "Social proof",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "04",
+"q": "q6",
+"short": "App language",
+"label": "App language",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "05",
+"q": "q2",
+"short": "Name",
+"label": "Name",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "06",
+"q": "ackname",
+"short": "Meet Sarah",
+"label": "Meet Sarah",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "07",
+"q": "qphone",
+"short": "Phone",
+"label": "Phone",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "08",
+"q": "q1",
+"short": "Source",
+"label": "Source",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "09",
+"q": "q3",
+"short": "About you",
+"label": "About you",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R1",
+"q": "r1",
+"short": "Re-affirm 1",
+"label": "Re-affirm 1",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "10",
+"q": "qgoal",
+"short": "Goal",
+"label": "Goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "11",
+"q": "ctxout",
+"short": "Outcome",
+"label": "Outcome",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "12",
+"q": "qocc",
+"short": "Situation",
+"label": "Situation",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "17",
+"q": "qjtbd",
+"short": "JTBD",
+"label": "JTBD",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "18",
+"q": "ctxba",
+"short": "Before/After",
+"label": "Before/After",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "19",
+"q": "qskill",
+"short": "Skill",
+"label": "Skill",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "20",
+"q": "ctxfeat",
+"short": "Skill beat",
+"label": "Skill beat",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "21",
+"q": "qlevel",
+"short": "Level",
+"label": "Level",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "22",
+"q": "ctxsci",
+"short": "Science",
+"label": "Science",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "23",
+"q": "qtime",
+"short": "Progress when",
+"label": "Progress when",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R2",
+"q": "r2",
+"short": "Re-affirm 2",
+"label": "Re-affirm 2",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "24",
+"q": "qdaily",
+"short": "Daily goal",
+"label": "Daily goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "25",
+"q": "qnotif",
+"short": "Notify ask",
+"label": "Notify ask",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "26",
+"q": "qsummary",
+"short": "Summary",
+"label": "Summary",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "R3",
+"q": "r3",
+"short": "Re-affirm 3",
+"label": "Re-affirm 3",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "27",
+"q": "act",
+"short": "Speak task",
+"label": "Speak task",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27a",
+"q": "listen",
+"short": "Listening",
+"label": "Listening",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27b",
+"q": "analysing",
+"short": "Analysing",
+"label": "Analysing",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28c",
+"q": "score",
+"short": "Score",
+"label": "Score",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28",
+"q": "acthint",
+"short": "Hint flow",
+"label": "Hint flow",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28g",
+"q": "hintscore",
+"short": "Hint results",
+"label": "Hint results",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "32",
+"q": "loader",
+"short": "Loader",
+"label": "Loader",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "33",
+"q": "plan",
+"short": "Plan",
+"label": "Plan",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "34",
+"q": "letter",
+"short": "Promise",
+"label": "Promise",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "PAY",
+"pay": "p1",
+"short": "Paywall",
+"label": "Paywall",
+"stage": "Paywall"
+},
+{
+"k": "PAYMID",
+"pay": "mid",
+"short": "Fireplace",
+"label": "Paywall · fireplace",
+"stage": "Paywall"
+},
+{
+"k": "PAYOFFER",
+"pay": "offer",
+"short": "Offer",
+"label": "Paywall · 50% offer",
+"stage": "Paywall"
+}
+],
+"4": [
+{
+"k": "splash",
+"label": "Splash",
+"stage": "Entry",
+"shared": true,
+"short": "Splash",
+"intro": "splash"
+},
+{
+"k": "signup",
+"label": "Sign up",
+"stage": "Entry",
+"shared": true,
+"short": "Sign up",
+"intro": "signup"
+},
+{
+"k": "S1",
+"img": "screens/4_S1.webp",
+"label": "Story 1 · Real learners",
+"stage": "Opening story",
+"shared": false,
+"short": "Real learners",
+"story": 1
+},
+{
+"k": "S2",
+"img": "screens/4_S2.webp",
+"label": "Story 2 · Out loud",
+"stage": "Opening story",
+"shared": false,
+"short": "Out loud",
+"story": 2
+},
+{
+"k": "S3",
+"img": "screens/4_S3.webp",
+"label": "Story 3 · On the go",
+"stage": "Opening story",
+"shared": false,
+"short": "On the go",
+"story": 3
+},
+{
+"k": "S4",
+"img": "screens/4_S4.webp",
+"label": "Story 4 · What to fix",
+"stage": "Opening story",
+"shared": false,
+"short": "What to fix",
+"story": 4
+},
+{
+"k": "01a",
+"label": "Opening → ending statement",
+"stage": "Value prop",
+"shared": false,
+"short": "Opening",
+"beats": {
+"a": [
+"The world is open",
+"to people who can speak."
+],
+"b": [
+"Make 2027 the year you go.",
+"Let’s get you test-ready."
+]
+},
+"nextImg": "screens/0_02.webp"
+},
+{
+"k": "02",
+"q": "q5",
+"short": "Language",
+"label": "Language",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "03",
+"q": "ack",
+"short": "Social proof",
+"label": "Social proof",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "04",
+"q": "q6",
+"short": "App language",
+"label": "App language",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "05",
+"q": "q2",
+"short": "Name",
+"label": "Name",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "06",
+"q": "ackname",
+"short": "Meet Sarah",
+"label": "Meet Sarah",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "07",
+"q": "qphone",
+"short": "Phone",
+"label": "Phone",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "08",
+"q": "q1",
+"short": "Source",
+"label": "Source",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "09",
+"q": "q3",
+"short": "About you",
+"label": "About you",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R1",
+"q": "r1",
+"short": "Re-affirm 1",
+"label": "Re-affirm 1",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "10",
+"q": "qgoal",
+"short": "Goal",
+"label": "Goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "11",
+"q": "ctxout",
+"short": "Outcome",
+"label": "Outcome",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "12",
+"q": "qocc",
+"short": "Situation",
+"label": "Situation",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "13",
+"q": "qwhy",
+"short": "IELTS test",
+"label": "IELTS test",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "14",
+"q": "ackielts",
+"short": "IELTS ack",
+"label": "IELTS ack",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "15",
+"q": "qwhen",
+"short": "Exam when",
+"label": "Exam when",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "16",
+"q": "qband",
+"short": "Band",
+"label": "Band",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "18",
+"q": "ctxba",
+"short": "Before/After",
+"label": "Before/After",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "19",
+"q": "qskill",
+"short": "Skill",
+"label": "Skill",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "20",
+"q": "ctxfeat",
+"short": "Skill beat",
+"label": "Skill beat",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "21",
+"q": "qlevel",
+"short": "Level",
+"label": "Level",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "22",
+"q": "ctxsci",
+"short": "Science",
+"label": "Science",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "R2",
+"q": "r2",
+"short": "Re-affirm 2",
+"label": "Re-affirm 2",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "24",
+"q": "qdaily",
+"short": "Daily goal",
+"label": "Daily goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "25",
+"q": "qnotif",
+"short": "Notify ask",
+"label": "Notify ask",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "26",
+"q": "qsummary",
+"short": "Summary",
+"label": "Summary",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "R3",
+"q": "r3",
+"short": "Re-affirm 3",
+"label": "Re-affirm 3",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "27",
+"q": "act",
+"short": "Speak task",
+"label": "Speak task",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27a",
+"q": "listen",
+"short": "Listening",
+"label": "Listening",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27b",
+"q": "analysing",
+"short": "Analysing",
+"label": "Analysing",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28c",
+"q": "score",
+"short": "Score",
+"label": "Score",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28",
+"q": "acthint",
+"short": "Hint flow",
+"label": "Hint flow",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28g",
+"q": "hintscore",
+"short": "Hint results",
+"label": "Hint results",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "32",
+"q": "loader",
+"short": "Loader",
+"label": "Loader",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "33",
+"q": "plan",
+"short": "Plan",
+"label": "Plan",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "34",
+"q": "letter",
+"short": "Promise",
+"label": "Promise",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "PAY",
+"pay": "p1",
+"short": "Paywall",
+"label": "Paywall",
+"stage": "Paywall"
+},
+{
+"k": "PAYMID",
+"pay": "mid",
+"short": "Fireplace",
+"label": "Paywall · fireplace",
+"stage": "Paywall"
+},
+{
+"k": "PAYOFFER",
+"pay": "offer",
+"short": "Offer",
+"label": "Paywall · 50% offer",
+"stage": "Paywall"
+}
+],
+"5": [
+{
+"k": "splash",
+"label": "Splash",
+"stage": "Entry",
+"shared": true,
+"short": "Splash",
+"intro": "splash"
+},
+{
+"k": "signup",
+"label": "Sign up",
+"stage": "Entry",
+"shared": true,
+"short": "Sign up",
+"intro": "signup"
+},
+{
+"k": "S1",
+"img": "screens/5_S1.webp",
+"label": "Story 1 · Real learners",
+"stage": "Opening story",
+"shared": false,
+"short": "Real learners",
+"story": 1
+},
+{
+"k": "S2",
+"img": "screens/5_S2.webp",
+"label": "Story 2 · Out loud",
+"stage": "Opening story",
+"shared": false,
+"short": "Out loud",
+"story": 2
+},
+{
+"k": "S3",
+"img": "screens/5_S3.webp",
+"label": "Story 3 · On the go",
+"stage": "Opening story",
+"shared": false,
+"short": "On the go",
+"story": 3
+},
+{
+"k": "S4",
+"img": "screens/5_S4.webp",
+"label": "Story 4 · What to fix",
+"stage": "Opening story",
+"shared": false,
+"short": "What to fix",
+"story": 4
+},
+{
+"k": "01a",
+"label": "Opening → ending statement",
+"stage": "Value prop",
+"shared": false,
+"short": "Opening",
+"beats": {
+"a": [
+"Fluency is not a talent.",
+"It is a ladder."
+],
+"b": [
+"2027: climb to your next level.",
+"Let’s find your first rung."
+]
+},
+"nextImg": "screens/0_02.webp"
+},
+{
+"k": "02",
+"q": "q5",
+"short": "Language",
+"label": "Language",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "03",
+"q": "ack",
+"short": "Social proof",
+"label": "Social proof",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "04",
+"q": "q6",
+"short": "App language",
+"label": "App language",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "05",
+"q": "q2",
+"short": "Name",
+"label": "Name",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "06",
+"q": "ackname",
+"short": "Meet Sarah",
+"label": "Meet Sarah",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "07",
+"q": "qphone",
+"short": "Phone",
+"label": "Phone",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "08",
+"q": "q1",
+"short": "Source",
+"label": "Source",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "09",
+"q": "q3",
+"short": "About you",
+"label": "About you",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R1",
+"q": "r1",
+"short": "Re-affirm 1",
+"label": "Re-affirm 1",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "10",
+"q": "qgoal",
+"short": "Goal",
+"label": "Goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "11",
+"q": "ctxout",
+"short": "Outcome",
+"label": "Outcome",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "12",
+"q": "qocc",
+"short": "Situation",
+"label": "Situation",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "17",
+"q": "qjtbd",
+"short": "JTBD",
+"label": "JTBD",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "18",
+"q": "ctxba",
+"short": "Before/After",
+"label": "Before/After",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "19",
+"q": "qskill",
+"short": "Skill",
+"label": "Skill",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "20",
+"q": "ctxfeat",
+"short": "Skill beat",
+"label": "Skill beat",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "21",
+"q": "qlevel",
+"short": "Level",
+"label": "Level",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "22",
+"q": "ctxsci",
+"short": "Science",
+"label": "Science",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "23",
+"q": "qtime",
+"short": "Progress when",
+"label": "Progress when",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "R2",
+"q": "r2",
+"short": "Re-affirm 2",
+"label": "Re-affirm 2",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "24",
+"q": "qdaily",
+"short": "Daily goal",
+"label": "Daily goal",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "25",
+"q": "qnotif",
+"short": "Notify ask",
+"label": "Notify ask",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "26",
+"q": "qsummary",
+"short": "Summary",
+"label": "Summary",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "R3",
+"q": "r3",
+"short": "Re-affirm 3",
+"label": "Re-affirm 3",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "27",
+"q": "act",
+"short": "Speak task",
+"label": "Speak task",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27a",
+"q": "listen",
+"short": "Listening",
+"label": "Listening",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "27b",
+"q": "analysing",
+"short": "Analysing",
+"label": "Analysing",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28c",
+"q": "score",
+"short": "Score",
+"label": "Score",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28",
+"q": "acthint",
+"short": "Hint flow",
+"label": "Hint flow",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "28g",
+"q": "hintscore",
+"short": "Hint results",
+"label": "Hint results",
+"stage": "Questionnaire",
+"shared": true
+},
+{
+"k": "32",
+"q": "loader",
+"short": "Loader",
+"label": "Loader",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "33",
+"q": "plan",
+"short": "Plan",
+"label": "Plan",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "34",
+"q": "letter",
+"short": "Promise",
+"label": "Promise",
+"stage": "Questionnaire",
+"shared": false
+},
+{
+"k": "PAY",
+"pay": "p1",
+"short": "Paywall",
+"label": "Paywall",
+"stage": "Paywall"
+},
+{
+"k": "PAYMID",
+"pay": "mid",
+"short": "Fireplace",
+"label": "Paywall · fireplace",
+"stage": "Paywall"
+},
+{
+"k": "PAYOFFER",
+"pay": "offer",
+"short": "Offer",
+"label": "Paywall · 50% offer",
+"stage": "Paywall"
+}
+]
+},
+"branch": {
+"1": [],
+"2": [],
+"3": [],
+"4": [],
+"5": []
+}
+}

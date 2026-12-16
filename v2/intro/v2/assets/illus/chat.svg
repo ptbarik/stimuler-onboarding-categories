@@ -1,0 +1,61 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; flex-shrink: 0">
+  <defs><radialGradient id="_15AT-0__81xup70" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#8B80FF" stop-opacity="0.48"/><stop offset="0.55" stop-color="#8B80FF" stop-opacity="0.168"/><stop offset="1" stop-color="#8B80FF" stop-opacity="0"/></radialGradient></defs>
+  <defs><clipPath id="_15AT-0__81xup71"><path d="M132.8 62H179.2Q202 62 202 84.8V99.2Q202 106 196 114Q190 120 194 138L172 122H132.8Q110 122 110 99.2V84.8Q110 62 132.8 62Z"/></clipPath></defs>
+  <defs><clipPath id="_15AT-0__81xup72"><rect x="-999" y="-999" width="1155.0" height="2999"/></clipPath><clipPath id="_15AT-0__81xup73"><rect x="156.0" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <defs><clipPath id="_15AT-0__81xup74"><path d="M67.36 104H128.64Q156 104 156 131.36V148.64Q156 176 128.64 176H70L48 192Q52 174 46 168Q40 160 40 148.64V131.36Q40 104 67.36 104Z"/></clipPath></defs>
+  <defs><clipPath id="_15AT-0__81xup75"><rect x="-999" y="-999" width="1097.0" height="2999"/></clipPath><clipPath id="_15AT-0__81xup76"><rect x="98.0" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <defs><clipPath id="_15AT-0__81xup77"><rect x="-999" y="-999" width="1073" height="2999"/></clipPath><clipPath id="_15AT-0__81xup78"><rect x="74" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <defs><clipPath id="_15AT-0__81xup79"><rect x="-999" y="-999" width="1097" height="2999"/></clipPath><clipPath id="_15AT-0__81xup710"><rect x="98" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <defs><clipPath id="_15AT-0__81xup711"><rect x="-999" y="-999" width="1121" height="2999"/></clipPath><clipPath id="_15AT-0__81xup712"><rect x="122" y="-999" width="2999" height="2999"/></clipPath></defs>
+  <circle cx="120" cy="128" r="112" fill="url(#_15AT-0__81xup70)" />
+  <g transform="rotate(8 150 96)">
+    <path d="M132.8 62H179.2Q202 62 202 84.8V99.2Q202 106 196 114Q190 120 194 138L172 122H132.8Q110 122 110 99.2V84.8Q110 62 132.8 62Z" transform="translate(0 6)" fill="#E6D08A" />
+    <g clip-path="url(#_15AT-0__81xup71)">
+      <g clip-path="url(#_15AT-0__81xup72)">
+        <rect x="90" y="62" width="132" height="80" fill="#FFF5CA" />
+      </g>
+      <g clip-path="url(#_15AT-0__81xup73)">
+        <rect x="90" y="62" width="132" height="80" fill="#F6E7AE" />
+      </g>
+      <rect x="-999" y="62" width="2999" height="3" fill="#FFFFFF" style="opacity: 0.3" />
+    </g>
+    <rect x="128" y="80" width="48" height="7" rx="3.5" fill="#E6D08A" />
+    <rect x="128" y="94" width="30" height="7" rx="3.5" fill="#E6D08A" style="opacity: 0.6" />
+  </g>
+  <g transform="rotate(-4 96 140)">
+    <path d="M67.36 104H128.64Q156 104 156 131.36V148.64Q156 176 128.64 176H70L48 192Q52 174 46 168Q40 160 40 148.64V131.36Q40 104 67.36 104Z" transform="translate(0 7)" fill="#3B2FA8" />
+    <g clip-path="url(#_15AT-0__81xup74)">
+      <g clip-path="url(#_15AT-0__81xup75)">
+        <rect x="20" y="104" width="156" height="92" fill="#5B4FE0" />
+      </g>
+      <g clip-path="url(#_15AT-0__81xup76)">
+        <rect x="20" y="104" width="156" height="92" fill="#4B40CC" />
+      </g>
+      <rect x="-999" y="104" width="2999" height="3" fill="#FFFFFF" style="opacity: 0.3" />
+    </g>
+    <g clip-path="url(#_15AT-0__81xup77)">
+      <circle cx="74" cy="140" r="7.5" fill="#FFFBEC" />
+    </g>
+    <g clip-path="url(#_15AT-0__81xup78)">
+      <circle cx="74" cy="140" r="7.5" fill="#F6E7AE" />
+    </g>
+    <g clip-path="url(#_15AT-0__81xup79)">
+      <circle cx="98" cy="140" r="7.5" fill="#FFF5CA" />
+    </g>
+    <g clip-path="url(#_15AT-0__81xup710)">
+      <circle cx="98" cy="140" r="7.5" fill="#F6E7AE" />
+    </g>
+    <g clip-path="url(#_15AT-0__81xup711)">
+      <circle cx="122" cy="140" r="7.5" fill="#FFF5CA" />
+    </g>
+    <g clip-path="url(#_15AT-0__81xup712)">
+      <circle cx="122" cy="140" r="7.5" fill="#F6E7AE" />
+    </g>
+  </g>
+  <path d="M36 62.0 Q33.44 67.44 28.0 70 Q33.44 72.56 36 78.0Z" fill="#FFFFFF" />
+  <path d="M36 62.0 Q38.56 67.44 44.0 70 Q38.56 72.56 36 78.0Z" fill="#D9D4FF" />
+  <path d="M212 144.0 Q210.08 148.08 206.0 150 Q210.08 151.92 212 156.0Z" fill="#FFFFFF" />
+  <path d="M212 144.0 Q213.92 148.08 218.0 150 Q213.92 151.92 212 156.0Z" fill="#D9D4FF" />
+  <path d="M84 40.0 Q82.72 42.72 80.0 44 Q82.72 45.28 84 48.0Z" fill="#FFFFFF" />
+  <path d="M84 40.0 Q85.28 42.72 88.0 44 Q85.28 45.28 84 48.0Z" fill="#D9D4FF" />
+</svg>

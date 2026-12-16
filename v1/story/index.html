@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stimuler · Real learners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core.css">
+<style>
+  .cluster { position:absolute; inset:0; }
+  /* outer = position + gentle drift (translate), inner = pop scale (transform) */
+  .bw { position:absolute; width:0; height:0; }
+  .scene.on .bw { animation:drift var(--t,7s) ease-in-out infinite; animation-delay:var(--td,0s); }
+  @keyframes drift { 0%,100% { translate:0 0; } 25% { translate:var(--dx,6px) var(--dy,-7px); } 60% { translate:calc(var(--dx,6px) * -.7) calc(var(--dy,-7px) * -.5); } }
+  .bb { position:absolute; border-radius:50%; background-size:cover; background-repeat:no-repeat; transform:translate(-50%,-50%) scale(0);
+    box-shadow:0 0 0 2px #FFFFFF24, 0 14px 32px #00000088; transition:transform 1s var(--spring), opacity .4s var(--ease); transition-delay:var(--d,0s); }
+  .scene.on .bb { transform:translate(-50%,-50%) scale(1); }
+  .bb.pop { transform:translate(-50%,-50%) scale(0) !important; transition:transform .5s var(--in) !important; transition-delay:0s !important; }
+  .scene.out .bb { transform:translate(-50%,-50%) scale(.6); opacity:0; transition:transform .45s var(--in), opacity .35s var(--ease); transition-delay:0s; }
+  .bb.hero::before, .bb.hero::after { content:""; position:absolute; inset:-10px; border-radius:50%; border:2px solid #A8A1FF88; animation:ring 2.4s ease-out infinite; }
+  .bb.hero::after { animation-delay:1.2s; }
+  @keyframes ring { 0% { transform:scale(.92); opacity:1; } 100% { transform:scale(1.24); opacity:0; } }
+
+  /* chips never slide: they pop in, hold, melt away, and pop up somewhere else */
+  .pill { position:absolute; left:0; top:0; z-index:3; opacity:0; filter:blur(6px); transform:translate(-50%,-50%) scale(.82);
+    transition:opacity .5s var(--ease), filter .5s var(--ease), transform .55s var(--ease); }
+  .scene.on .pill.in { opacity:1; filter:blur(0); transform:translate(-50%,-50%) scale(1);
+    transition:opacity .7s var(--ease), filter .7s var(--ease), transform .9s var(--spring); }
+  .scene.out .pill { opacity:0; transition:opacity .3s; }
+</style></head>
+<body><script src="story-copy.js"></script><script src="core.js"></script><script>
+(() => {
+  // centre bubble cycles only through people on the phone, so the handoff is always "someone speaking"
+  const SOLO = ['phone-laugh', 'street-call', 'shop-call', 'senior-call', 'sofa-call', 'nurse-call', 'coffee-call', 'office-call'];
+  const LAST = 'desk-full';   // the centre always lands on her, then she becomes the S3 photo
+  const ALL = ['nurse-call', 'senior-call', 'cafe-laugh', 'street-call', 'shop-call', 'coffee-call', 'sofa-call', 'presenting', 'interview', 'friends', 'team', 'conversation', 'phone-laugh', 'office-call', 'coffee-friends'];
+  const SLOTS = [
+    { x:92,  y:320, d:90 }, { x:210, y:290, d:66 }, { x:316, y:328, d:84 }, { x:280, y:242, d:43 },
+    { x:57,  y:428, d:70 }, { x:196, y:448, d:122, hero:true }, { x:336, y:454, d:70 },
+    { x:91,  y:587, d:86 }, { x:220, y:583, d:68 }, { x:330, y:576, d:88 },
+    { x:177, y:692, d:84 }, { x:290, y:693, d:52 }, { x:72,  y:699, d:48 },
+  ];
+  // places where a topic pill can appear (kept clear of the centre speaker)
+  // each chip owns one horizontal band, so the four are always spread top to bottom, never bunched
+  const BANDS = [
+    [[120,258],[280,254],[200,262]],
+    [[78,358],[314,366],[86,414],[306,420]],
+    [[80,508],[312,514],[200,550],[118,532]],
+    [[120,640],[286,644],[86,746],[306,752],[196,736]],
+  ];
+  const TOPICS = ((window.STORY || {})[new URLSearchParams(location.search).get('cat')] || {}).topics || ['Meetings', 'Small talk', 'Job interviews', 'Phone calls', 'Presentations', 'Video calls', 'Ordering food', 'New friends', 'Travel', 'Speaking up', 'Customer calls'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let hero = null, els = [], pills = [], timer = null, heroTimer = null, pillTimers = [], alive = false, recent = [];
+
+  function pickPhoto(exclude, pool) {
+    const used = new Set(els.map(e => e.dataset.n));
+    let opts = pool.filter(n => !used.has(n) && n !== exclude);
+    // side bubbles leave the phone-call photos free, so the centre always has someone speaking to show
+    if (pool === ALL) { const other = opts.filter(n => !SOLO.includes(n)); if (other.length) opts = other; }
+    if (!opts.length) opts = ALL.filter(n => !used.has(n) && n !== exclude);
+    return opts.length ? opts[Math.floor(Math.random() * opts.length)] : exclude;
+  }
+
+  Proto({
+    id: '2d', name: 'Real learners', ref: 'Circle · splash bubbles pop', refUrl: 'https://60fps.design/shots/circle-splash-bubbles-pop-interaction',
+    heroImg: 'desk-full',
+    intent: 'Turn the first minute after sign-up into belief. Before a single setup question, four short beats move from people like the learner, to the one habit they share, to doing it anywhere, to how Stimuler shows exactly what to fix.',
+    quote: 'Fluency is learnable. People like me get there by speaking out loud. And Stimuler will show me exactly what to fix.',
+    beats: [
+      ['#1', 'Sign-up', 'Today\'s screen, unchanged. Any sign-in option starts the story.'],
+      ['S1', 'Real learners', 'Confident speakers, people who look like our users, share one habit. It isn\'t grammar.'],
+      ['S2', 'Out loud', 'The habit: speaking, a little every day. One of them, mid-call with Sarah.'],
+      ['S3', 'On the go', 'Anywhere, any time: a learner practising on the train.'],
+      ['S4', 'What to fix', 'Stimuler is the feedback: the report, 72 overall, scored on four skills.'],
+      ['#9', 'Today\'s flow', 'Setup continues unchanged, with the learner already sold on speaking.'],
+    ],
+    s2: `<div class="cluster" id="cluster"></div>`,
+    setup(api) {
+      const c = api.$('cluster');
+      const start = ['nurse-call', 'senior-call', 'cafe-laugh', 'team', 'friends', 'office-call', 'street-call', 'shop-call', 'coffee-call', 'sofa-call', 'presenting', 'interview', 'conversation'];
+      els = SLOTS.map((s, i) => {
+        const w = document.createElement('div'); w.className = 'bw';
+        w.style.cssText = `left:${s.x}px;top:${s.y}px;--t:${rnd(6, 10).toFixed(1)}s;--td:${(-rnd(0, 8)).toFixed(1)}s;--dx:${(rnd(4, 9) * (Math.random() < .5 ? -1 : 1)).toFixed(1)}px;--dy:${(rnd(5, 10) * (Math.random() < .5 ? -1 : 1)).toFixed(1)}px`;
+        const el = document.createElement('div'); el.className = 'bb' + (s.hero ? ' hero' : '');
+        const n = start[i]; el.dataset.n = n;
+        el.setAttribute('style', `${api.photo(n)};width:${s.d}px;height:${s.d}px`);
+        w.appendChild(el); c.appendChild(w); el._slot = s; return el;
+      });
+      pills = [0, 1, 2, 3].map((_, i) => { const p = document.createElement('div'); p.className = 'pill'; p._band = i; p.innerHTML = `<i>${['◍','☎','✦','◎'][i]}</i><span></span>`; c.appendChild(p); return p; });
+
+      // a chip only appears where it clears every other chip (and the centre speaker) and stays on screen
+      // chips land anywhere in the bubble field, at random, but always well apart from each other,
+      // clear of the centre speaker, and somewhere new each time
+      const GAP = 14, CENTRE = { l: 140, t: 392, r: 252, b: 504 }, APART = 130, MOVE = 120;
+      const hits = (a, c) => a.l < c.r && a.r > c.l && a.t < c.b && a.b > c.t;
+      const place = p => {
+        const used = pills.map(q => q.querySelector('span').textContent);
+        const t = TOPICS.filter(x => !used.includes(x));
+        p.querySelector('span').textContent = t[Math.floor(Math.random() * t.length)];
+        const w = p.offsetWidth, h = p.offsetHeight, prev = p._c;
+        const others = pills.filter(q => q !== p && q._r);
+        p._r = null;
+        for (let k = 0; k < 80; k++) {
+          const apart = k < 50 ? APART : 95;                  // relax a little if the screen is busy
+          const x = rnd(16 + w / 2, 393 - 16 - w / 2), y = rnd(250, 752);
+          const r = { l: x - w / 2 - GAP, r: x + w / 2 + GAP, t: y - h / 2 - GAP, b: y + h / 2 + GAP };
+          if (hits(r, CENTRE) || others.some(o => hits(r, o._r) || Math.hypot(o._c[0] - x, o._c[1] - y) < apart)) continue;
+          if (prev && Math.hypot(prev[0] - x, prev[1] - y) < MOVE) continue;
+          p._r = r; p._c = [x, y]; p.style.left = x + 'px'; p.style.top = y + 'px';
+          return true;
+        }
+        return false;                                         // nowhere clear: sit this round out
+      };
+      hero = els.find(e => e.classList.contains('hero'));
+      api.popBubble = (el, force) => {
+        if (!el) {
+          const cands = els.filter(e => e !== hero && !recent.includes(e));
+          el = cands[Math.floor(Math.random() * cands.length)];
+          recent.push(el); if (recent.length > 4) recent.shift();
+        }
+        el.classList.add('pop');
+        setTimeout(() => {
+          const next = force || pickPhoto(el.dataset.n, el === hero ? SOLO : ALL);
+          el.dataset.n = next; el.style.backgroundImage = `url(img/ov/${next}.jpg)`;
+          if (next === LAST) { const d = el._slot.d, k = .62; el.style.backgroundSize = `${393 * k}px ${622 * k}px`; el.style.backgroundPosition = `${d / 2 - 217 * k}px ${d / 2 - 108 * k}px`; }
+          else { el.style.backgroundSize = ''; el.style.backgroundPosition = api.PHOTOS[next] || '50% 30%'; }
+          el.classList.remove('pop');
+        }, 540);
+      };
+      // most chips leave after ~2s, some linger; each comes back somewhere new with a new topic
+      const cycle = (p, i) => {
+        if (!alive) return;
+        if (!place(p)) { pillTimers[i] = setTimeout(() => cycle(p, i), 500); return; }
+        requestAnimationFrame(() => p.classList.add('in'));
+        const hold = Math.random() < .65 ? rnd(1800, 2300) : rnd(3200, 4800);
+        pillTimers[i] = setTimeout(() => {
+          p.classList.remove('in');
+          setTimeout(() => { p._r = null; }, 520);           // its spot frees up once it has faded
+          pillTimers[i] = setTimeout(() => cycle(p, i), 600 + rnd(150, 900));
+        }, hold);
+      };
+      api.startPills = () => pills.forEach((p, i) => {
+        // the opening set holds for a random while too, then each chip starts its own cycle
+        pillTimers[i] = setTimeout(() => { p.classList.remove('in'); setTimeout(() => { p._r = null; }, 520); pillTimers[i] = setTimeout(() => cycle(p, i), 650 + rnd(0, 700)); }, rnd(400, 2600));
+      });
+      api.heroLoop = () => { if (!alive) return; api.popBubble(hero); heroTimer = setTimeout(api.heroLoop, rnd(1300, 1600)); };
+      api.resetPills = () => { pills.forEach(p => { p._spot = null; p.querySelector('span').textContent = ''; p.classList.remove('in'); }); pills.forEach(p => { p._r = null; }); pills.forEach((p, i) => { if (place(p)) setTimeout(() => p.classList.add('in'), 1000 + i * 260); }); };
+    },
+    enter(k, pk, api) {
+      alive = false; clearTimeout(timer); clearTimeout(heroTimer); pillTimers.forEach(clearTimeout);
+      if (k === 'bubbles') {
+        els.forEach((e, i) => { e.classList.remove('pop'); e.style.opacity = ''; e.style.transition = ''; e.style.setProperty('--d', (e.classList.contains('hero') ? .25 : .3 + Math.random() * .6).toFixed(2) + 's'); });
+        api.resetPills();
+        api.later(() => {
+          els.forEach(e => e.style.setProperty('--d', '0s')); pills.forEach(p => p.style.setProperty('--d', '0s'));
+          alive = true;
+          api.startPills();
+          heroTimer = setTimeout(api.heroLoop, 200);
+          // a little before the screen moves on, the centre settles on the S3 speaker
+          api.later(() => { clearTimeout(heroTimer); api.popBubble(hero, LAST); }, 2900);
+          const tick = () => {
+            if (!alive) return;
+            api.popBubble();
+            if (Math.random() < .08) setTimeout(() => alive && api.popBubble(), rnd(180, 380));
+            timer = setTimeout(tick, rnd(1400, 2300));
+          };
+          tick();
+        }, 1600);
+      }
+    },
+    heroFrom(api) {
+      alive = false; clearTimeout(timer); clearTimeout(heroTimer); pillTimers.forEach(clearTimeout);
+      const h = els.find(e => e.classList.contains('hero'));
+      h.classList.remove('pop');
+      const r = api.rectOf(h); h.style.transition = 'none'; h.style.opacity = 0;
+      return { ...r, radius: r.width / 2, img: h.dataset.n };
+    },
+  });
+})();
+</script></body></html>
